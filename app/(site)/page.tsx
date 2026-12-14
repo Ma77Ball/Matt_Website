@@ -25,10 +25,12 @@ export default function Home() {
             <Annotate><em>open-source contributor</em></Annotate> based in Irvine, CA.
           </p>
           <p className="prose">
-            My passions lie at the intersection of AI, data systems, and the
-            software engineering that makes them fast and usable. I spend most of
-            my time researching and building tools for LLM adaptation, semantic
-            retrieval, and distributed data-science platforms.
+            I build database and data systems, and I care most about who
+            actually gets to use them. A lot of my work is about lowering the
+            barrier &mdash; wrapping powerful, low-level data tooling in low- and
+            no-code interfaces so it reaches people who aren&apos;t engineers. AI
+            is a big part of how I get there, but the system and the person using
+            it always come first.
           </p>
           <Socials />
         </div>

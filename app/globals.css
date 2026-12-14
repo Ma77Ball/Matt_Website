@@ -248,6 +248,25 @@ em {
   }
 }
 
+/* Phones: drop the portrait and let the intro run full-width */
+@media (max-width: 480px) {
+  .hero-photo {
+    display: none;
+  }
+  .hero {
+    gap: 0;
+    padding-top: 36px;
+  }
+  .greeting {
+    font-size: 2.4rem;
+  }
+  .subtitle {
+    margin-top: 1.5rem;
+    font-size: 1.3rem;
+    line-height: 1.7rem;
+  }
+}
+
 .prose {
   color: var(--muted);
   margin-top: 1.5rem;

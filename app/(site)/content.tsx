@@ -10,8 +10,8 @@ export const NAV = [
 export const STATS = [
   { num: "162+", label: "Merged pull requests" },
   { num: "2", label: "Apache projects" },
-  { num: "6", label: "Projects shipped" },
-  { num: "3", label: "Years in open source" },
+  { num: "20+", label: "Projects" },
+  { num: "6", label: "Years in open source" },
 ];
 
 export type School = {
