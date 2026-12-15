@@ -547,6 +547,98 @@ a.card:hover .card-title .arrow {
   border-bottom: 2px solid var(--purple);
 }
 
+/* Featured project cards: custom SVG cover that links to the Thoughts write-up */
+.feat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .feat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 580px) {
+  .feat-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.feat-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+a.feat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+}
+
+.feat-cover {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.feat-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.feat-body {
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.feat-tag {
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--purple);
+  background: rgba(242, 165, 28, 0.16);
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.feat-title {
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.feat-title .arrow {
+  color: var(--purple);
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+a.feat-card:hover .feat-title .arrow {
+  transform: translate(3px, -3px);
+}
+
+.feat-desc {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
 /* Editorial entries (education) */
 .entry {
   display: block;
@@ -757,10 +849,16 @@ a.card:hover .card-title .arrow {
 /* ---------- Thoughts (3-column card grid) ---------- */
 .tcards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 30px;
   margin-top: 10px;
   margin-bottom: 100px;
+}
+
+@media (max-width: 900px) {
+  .tcards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .tcards > * {
@@ -823,6 +921,22 @@ a.card:hover .card-title .arrow {
 .cover-0 { background: linear-gradient(135deg, #8fd6ee, #12a5b4); }
 .cover-1 { background: linear-gradient(135deg, #f6cf3f, #f97316); }
 .cover-2 { background: linear-gradient(135deg, #f0574f, #c9315f); }
+
+/* Project diagram overlaid on a Thoughts-card cover (behind the corner labels) */
+.proj-diagram {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 18px 22px;
+  pointer-events: none;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tcard:hover .proj-diagram {
+  transform: scale(1.06);
+}
 
 .tcard-tag {
   position: absolute;
@@ -1409,9 +1523,23 @@ a.card:hover .card-title .arrow {
 
 /* ---- Thoughts post (markdown) page ---- */
 .post {
-  max-width: 68ch;
-  margin: 0 auto;
+  max-width: none;
   padding: 52px 0 40px;
+}
+
+/* Diagram banner at the top of an article */
+.post-hero {
+  position: relative;
+  aspect-ratio: 3.4 / 1;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+@media (max-width: 640px) {
+  .post-hero {
+    aspect-ratio: 2 / 1;
+  }
 }
 
 .post-back {
@@ -1456,7 +1584,9 @@ a.card:hover .card-title .arrow {
   margin-bottom: 8px;
 }
 
-/* Body: inherits .prose for base color/links, adds block element styling. */
+/* Body: inherits .prose for base color/links, adds block element styling.
+   Text blocks keep a readable measure; full-width blocks (figures, stat tiles,
+   use-case grids) span the whole article width. */
 .post-body {
   max-width: none;
   margin-top: 1.8rem;
@@ -1537,4 +1667,122 @@ a.card:hover .card-title .arrow {
   max-width: 100%;
   height: auto;
   border-radius: 12px;
+}
+
+/* Default styling for markdown tables, usable by any post */
+.post-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  font-size: 0.98rem;
+}
+
+.post-body thead th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 10px 14px;
+  border-bottom: 2px solid var(--border);
+}
+
+.post-body tbody td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: top;
+}
+
+.post-body tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.post-body tbody td:first-child {
+  font-weight: 600;
+  color: var(--heading);
+}
+
+/* Inline SVG diagrams embedded in a post adapt to the theme via these hooks */
+.post-body svg.fig {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin: 2.2rem 0;
+}
+
+/* "At a glance" stat tiles (full-width inside an article) */
+.post-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin: 2rem 0;
+}
+
+.post-stat {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.post-stat .n {
+  display: block;
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--heading);
+  line-height: 1.1;
+}
+
+.post-stat .l {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* Use-case / feature cards (full-width inside an article) */
+.post-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin: 1.8rem 0;
+}
+
+.post-cardlet {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--purple);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+
+.post-cardlet h4 {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--heading);
+  margin-bottom: 6px;
+}
+
+.post-cardlet p {
+  font-size: 0.97rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* A framed note / takeaway callout */
+.post-callout {
+  margin: 2rem 0;
+  padding: 18px 22px;
+  border-radius: 12px;
+  background: var(--tag-band-bg);
+  border: 1px solid var(--border);
+  font-size: 1.04rem;
+  line-height: 1.7;
+}
+
+.post-callout strong {
+  color: var(--heading);
 }
