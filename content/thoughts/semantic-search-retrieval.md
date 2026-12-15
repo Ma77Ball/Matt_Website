@@ -1,8 +1,8 @@
 ---
-title: "Semantic Search & Vector Retrieval for Mission-Critical IR"
+title: "Semantic Search & Vector Retrieval Under Tight Latency"
 date: "2024-12-01"
 tag: "Information Retrieval"
-excerpt: "Benchmarked Microsoft Semantic Kernel and Elasticsearch against production vector search for low-latency retrieval (U.S. DoD)."
+excerpt: "Benchmarked Microsoft Semantic Kernel and Elasticsearch against production vector search for low-latency retrieval under a strict latency budget."
 cover: 2
 ---
 
@@ -23,15 +23,15 @@ cover: 2
 
 In most applications, a retrieval system that is *usually* fast and *usually* relevant is perfectly acceptable. If a search occasionally misses a document or takes an extra half-second, a user shrugs and tries again, and nothing is lost. That tolerance is what lets most systems optimize for the average case and quietly accept a long tail of slow or incomplete responses.
 
-Mission-critical information retrieval doesn't get that luxury. When the retrieval sits inside a system where a missed document or a late answer has real consequences, "usually" stops being good enough - you need relevance *and* predictable low latency, together, under real operational load, not on average but reliably. This project benchmarked the leading options for a U.S. Department of Defense use case to find where that line actually falls: not to crown a best system in the abstract, but to understand which trade-offs are acceptable in a setting where the usual ones aren't.
+Some systems don't get that luxury. When the retrieval sits inside a system where a missed document or a late answer has real consequences, "usually" stops being good enough. You need relevance *and* predictable low latency, together, under real operational load, not on average but reliably. This project benchmarked the leading options for one such high-stakes use case to find where that line actually falls: not to crown a best system in the abstract, but to understand which trade-offs are acceptable in a setting where the usual ones aren't.
 
-The reframing matters. The question was never "which retrieval system is best?" - a question with no context-free answer - but "which of these systems can reach the specific corner of the trade-off space this use case demands, and what does each give up to get there?" That is a benchmarking question, and answering it honestly meant measuring the things vendors usually report one at a time, all at once.
+The reframing matters. The question was never "which retrieval system is best?", a question with no context-free answer, but "which of these systems can reach the specific corner of the trade-off space this use case demands, and what does each give up to get there?" That is a benchmarking question, and answering it honestly meant measuring the things vendors usually report one at a time, all at once.
 
 ## Why "usually good" fails here
 
-The fundamental tension in retrieval is that quality and speed pull against each other. Pushing recall higher - making sure you surface *everything* relevant - tends to cost latency, and squeezing latency down tends to cost recall. Most benchmarks report only one side of that trade, which is exactly what makes them misleading: a system can look excellent on recall while hiding a punishing tail latency, or look blazing fast while quietly missing results.
+The fundamental tension in retrieval is that quality and speed pull against each other. Pushing recall higher, making sure you surface *everything* relevant, tends to cost latency, and squeezing latency down tends to cost recall. Most benchmarks report only one side of that trade, which is exactly what makes them misleading: a system can look excellent on recall while hiding a punishing tail latency, or look blazing fast while quietly missing results.
 
-For a mission-critical system you cannot pick one and ignore the other. Low recall means missing something that matters; unpredictable latency means the right answer arrives too late to act on. Both failure modes are unacceptable, which means the only useful way to evaluate is to hold the whole trade-off in view at once.
+For a high-stakes system you cannot pick one and ignore the other. Low recall means missing something that matters; unpredictable latency means the right answer arrives too late to act on. Both failure modes are unacceptable, which means the only useful way to evaluate is to hold the whole trade-off in view at once.
 
 <svg class="fig ss-fig" viewBox="0 0 780 300" role="img" aria-label="Recall versus latency: a trade-off frontier, with a high-recall low-latency target corner">
   <defs>
@@ -51,7 +51,7 @@ For a mission-critical system you cannot pick one and ignore the other. Low reca
   <text class="cap" x="340" y="165" text-anchor="middle">every system lands somewhere on this curve</text>
 </svg>
 
-<div class="ss-pull">For mission-critical retrieval, the honest output isn't a winner. It's a trade-off you can choose on purpose instead of discovering in production.</div>
+<div class="ss-pull">For high-stakes retrieval, the honest output isn't a winner. It's a trade-off you can choose on purpose instead of discovering in production.</div>
 
 ## The three contenders
 
@@ -70,7 +70,7 @@ Semantic Kernel brings orchestration and composability, which is powerful but sp
 The discipline of the evaluation was to refuse the single-number summary and instead characterize each system across the full shape of the problem:
 
 - **Recall** - does it actually surface the relevant documents, not merely plausible-looking ones? A fast system that misses what matters has failed, however good its latency looks.
-- **Latency, including the tail** - because mission-critical cares about the worst case, not the average. A good median with an ugly tail is a liability, since the tail is where the time-critical miss happens.
+- **Latency, including the tail**, because what matters here is the worst case, not the average. A good median with an ugly tail is a liability, since the tail is where the time-critical miss happens.
 - **Operational complexity** - what it takes to actually run, scale, and keep correct in production, which is a real cost even when it never shows up in a speed chart.
 
 Holding the workload constant across all three - the same queries, the same corpus, the same conditions - is what makes the comparison honest. Anything less and you are back to comparing marketing artifacts.
@@ -79,4 +79,4 @@ Holding the workload constant across all three - the same queries, the same corp
 
 The value of the work was concrete trade-offs rather than a leaderboard. Some systems bought recall at the cost of tail latency; others were fast and simple but gave up relevance; others were strong on both axes but heavier to operate and keep in sync. None of those is a "loss" in the abstract - each is a different point on the frontier, suited to a different set of constraints. What the benchmark produced was the map that let the retrieval architecture decision be made deliberately, with the trade-offs named in advance, rather than inherited by accident and discovered once it was in production and too late to change cheaply.
 
-<div class="ss-note"><b>The lesson:</b> for mission-critical retrieval, the honest answer is a trade-off, not a champion. Measuring recall, tail latency, and operational cost together is what turns the choice from a gamble into a decision.</div>
+<div class="ss-note"><b>The lesson:</b> for high-stakes retrieval, the honest answer is a trade-off, not a champion. Measuring recall, tail latency, and operational cost together is what turns the choice from a gamble into a decision.</div>
