@@ -1,5 +1,6 @@
 // Shared content + presentational pieces for the site pages.
 import Link from "next/link";
+import type { Project } from "./code/projects";
 
 export const NAV = [
   { href: "/", label: "Home" },
@@ -84,90 +85,9 @@ export const TOOLS = [
   },
 ];
 
-// Thoughts posts now live as markdown files in `content/thoughts/`.
-// See `app/(site)/thoughts/posts.ts` for the loader.
-
-export type Item = {
-  slug: string;
-  title: string;
-  desc: string;
-  overview: string[];
-  period?: string;
-  tags: string[];
-  link?: string; // external (e.g. GitHub)
-};
-
-export const RESEARCH: Item[] = [
-  {
-    slug: "ai-data-workflow-benchmark",
-    period: "2025 - Present",
-    title: "AI & Data Workflow Benchmark Suite",
-    desc: "A system-agnostic benchmark for dataflow, training, inference, and RAG pipelines with standardized workloads and metrics.",
-    overview: [
-      "Modern AI and data platforms are notoriously hard to compare - every system ships its own workloads, metrics, and harness. This project designs a system-agnostic benchmark that measures dataflow, training, inference, and RAG pipelines under standardized conditions.",
-      "The goal is an apples-to-apples view of throughput, latency, and cost across engines, so practitioners can choose the right tool for a workload with evidence rather than folklore.",
-    ],
-    tags: ["Benchmarking", "RAG", "MLSys"],
-  },
-  {
-    slug: "on-device-llm-adaptation",
-    period: "2025 - Present",
-    title: "Efficient On-Device LLM Adaptation",
-    desc: "Tooling for local LLM fine-tuning (SFT, LoRA) and knowledge distillation - cutting cloud-inference cost while preserving privacy.",
-    overview: [
-      "Sending data to the cloud for every fine-tune or inference is expensive and often a privacy non-starter. This work builds tooling for adapting LLMs locally with supervised fine-tuning, LoRA, and knowledge distillation.",
-      "The result is smaller, cheaper models that keep sensitive data on-device while retaining most of the capability of their larger teachers.",
-    ],
-    tags: ["LLMs", "LoRA / SFT", "Distillation"],
-  },
-  {
-    slug: "semantic-search-retrieval",
-    period: "2023 - 2025",
-    title: "Semantic Search & Vector Retrieval for Mission-Critical IR",
-    desc: "Benchmarked Microsoft Semantic Kernel and Elasticsearch against production vector search for low-latency retrieval (U.S. DoD).",
-    overview: [
-      "Mission-critical information retrieval needs both relevance and predictable low latency. This project benchmarked Microsoft Semantic Kernel and Elasticsearch against production vector search on realistic workloads for the U.S. Department of Defense.",
-      "The evaluation surfaced concrete trade-offs between recall, latency, and operational complexity that informed the retrieval architecture.",
-    ],
-    tags: ["Vector Search", "Elasticsearch", "IR"],
-  },
-  {
-    slug: "rl-text-to-sql",
-    period: "2022 - 2023",
-    title: "Reinforcement Learning for Text-to-SQL & Query Optimization",
-    desc: "Applied Q-learning and reward shaping to improve text-to-SQL generation and query-plan optimization.",
-    overview: [
-      "Translating natural language into correct, efficient SQL is hard when supervision is sparse. This project applied Q-learning and reward shaping to improve both text-to-SQL generation and downstream query-plan optimization.",
-      "Rewards tied to execution correctness and plan cost nudged the model toward queries that are not only right but fast.",
-    ],
-    tags: ["RL", "Text-to-SQL", "Databases"],
-  },
-];
-
-export const PROJECTS: Item[] = [
-  {
-    slug: "apache-texera",
-    title: "Apache Texera (incubating)",
-    desc: "Core contributor - 162+ merged PRs to a distributed, browser-based data-science platform: backend performance, full-stack UI, CI tooling, and a columnar Apache Arrow vectorized execution engine.",
-    overview: [
-      "Apache Texera is a distributed, browser-based platform for collaborative, workflow-driven data science. As a core contributor I've landed 162+ merged pull requests across the stack.",
-      "That work spans backend performance (Postgres connection pooling), full-stack UI features, and CI tooling - plus building a columnar Apache Arrow vectorized execution engine to speed up operator processing.",
-    ],
-    tags: ["Scala", "Python", "TypeScript"],
-    link: "https://github.com/apache/texera",
-  },
-  {
-    slug: "apache-spark",
-    title: "Apache Spark",
-    desc: "Contributor - patches to Spark SQL, GraphX, and Spark Connect, including error-condition naming (SPARK-58xxx) and test-port hardening.",
-    overview: [
-      "Apache Spark is the unified analytics engine for large-scale data processing. My contributions touch Spark SQL, GraphX, and Spark Connect.",
-      "Recent patches include error-condition naming (SPARK-58xxx) for clearer diagnostics and test-port hardening to reduce flaky CI.",
-    ],
-    tags: ["Scala", "Spark SQL", "GraphX"],
-    link: "https://github.com/apache/spark",
-  },
-];
+// Projects now live as markdown files in `content/projects/` (see
+// `app/(site)/code/projects.ts` for the loader) and Thoughts posts in
+// `content/thoughts/` (`app/(site)/thoughts/posts.ts`).
 
 export const SKILLS = [
   { group: "Languages", items: ["Python", "C++", "Java", "TypeScript", "JavaScript", "SQL", "R", "LaTeX"] },
@@ -212,7 +132,7 @@ export function Squiggle() {
 
 
 /** A box/card that links to the item's own detail page under `base`. */
-export function Card({ item, base }: { item: Item; base: string }) {
+export function Card({ item, base }: { item: Project; base: string }) {
   return (
     <Link className="card" href={`${base}/${item.slug}`}>
       <div className="card-top">
@@ -237,7 +157,7 @@ export function WorkDetail({
   backHref,
   backLabel,
 }: {
-  item: Item;
+  item: Project;
   backHref: string;
   backLabel: string;
 }) {
@@ -260,9 +180,7 @@ export function WorkDetail({
             <span key={t} className="tag">{t}</span>
           ))}
         </div>
-        {item.overview.map((p, i) => (
-          <p key={i} className="prose">{p}</p>
-        ))}
+        <div className="post-body prose" dangerouslySetInnerHTML={{ __html: item.html }} />
         {item.link && (
           <p>
             <a className="cta-link" href={item.link} target="_blank" rel="noreferrer">

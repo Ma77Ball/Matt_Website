@@ -1,15 +1,11 @@
 import Link from "next/link";
-import { Card, Squiggle, Socials, ToolLogos, RESEARCH, PROJECTS } from "./content";
+import { Card, Squiggle, Socials, ToolLogos } from "./content";
+import { getFeaturedProjects } from "./code/projects";
 import { Education } from "./Education";
 import { Reveal, Annotate } from "./anim";
 
 export default function Home() {
-  const highlights = [
-    { item: PROJECTS[0], base: "/code" },
-    { item: PROJECTS[1], base: "/code" },
-    { item: RESEARCH[0], base: "/code" },
-    { item: RESEARCH[1], base: "/code" },
-  ];
+  const highlights = getFeaturedProjects(4);
 
   return (
     <>
@@ -51,8 +47,8 @@ export default function Home() {
               been working on lately:
             </p>
             <div className="cards">
-              {highlights.map(({ item, base }) => (
-                <Card key={item.slug} item={item} base={base} />
+              {highlights.map((item) => (
+                <Card key={item.slug} item={item} base="/code" />
               ))}
             </div>
             <p className="see-all">

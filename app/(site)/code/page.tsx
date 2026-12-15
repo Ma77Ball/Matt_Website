@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Squiggle, STATS, RESEARCH, PROJECTS } from "../content";
+import { Squiggle, STATS } from "../content";
+import { getGridProjects } from "./projects";
 import { Reveal } from "../anim";
 
 export const metadata: Metadata = {
@@ -45,33 +46,15 @@ const REPOS = [
     owner: "apache",
     repo: "texera",
     logo: "texera-icon.png",
-    fallback: { desc: PROJECTS[0].desc, language: "Scala", stars: 0, forks: 0, topics: ["data-science", "workflow", "distributed-systems"] },
+    fallback: { desc: "Core contributor - 162+ merged PRs to a distributed, browser-based data-science platform: backend performance, full-stack UI, CI tooling, and a columnar Apache Arrow vectorized execution engine.", language: "Scala", stars: 0, forks: 0, topics: ["data-science", "workflow", "distributed-systems"] },
   },
   {
     owner: "apache",
     repo: "spark",
     logo: "spark-logo.png",
-    fallback: { desc: PROJECTS[1].desc, language: "Scala", stars: 0, forks: 0, topics: ["big-data", "sql", "spark", "scala"] },
+    fallback: { desc: "Contributor - patches to Spark SQL, GraphX, and Spark Connect, including error-condition naming (SPARK-58xxx) and test-port hardening.", language: "Scala", stars: 0, forks: 0, topics: ["big-data", "sql", "spark", "scala"] },
   },
 ];
-
-// Dark "app-window" project cards, driven by the research items.
-const STACKS: Record<string, { name: string; file: string }[]> = {
-  "ai-data-workflow-benchmark": [
-    { name: "Python", file: "python" },
-    { name: "PyTorch", file: "pytorch" },
-  ],
-  "on-device-llm-adaptation": [
-    { name: "Python", file: "python" },
-    { name: "PyTorch", file: "pytorch" },
-    { name: "Hugging Face", file: "huggingface" },
-  ],
-  "semantic-search-retrieval": [
-    { name: "Python", file: "python" },
-    { name: "Elasticsearch", file: "elasticsearch" },
-  ],
-  "rl-text-to-sql": [{ name: "Python", file: "python" }],
-};
 
 function fmt(n: number): string {
   if (n >= 10000) return `${Math.round(n / 1000)}k`;
@@ -148,6 +131,7 @@ function ForkIcon() {
 
 export default async function CodePage() {
   const token = process.env.GITHUB_TOKEN;
+  const projects = getGridProjects();
   const [repos, contrib] = await Promise.all([
     Promise.all(REPOS.map((r) => getRepo(r.owner, r.repo, r.logo, r.fallback, token))),
     getContributions(token),
@@ -238,8 +222,8 @@ export default async function CodePage() {
               <Squiggle />
             </h2>
             <div className="proj-grid">
-              {RESEARCH.map((p) => {
-                const stack = STACKS[p.slug] ?? [];
+              {projects.map((p) => {
+                const stack = p.stack;
                 return (
                   <Link key={p.slug} className="proj-window" href={`/code/${p.slug}`}>
                     <div className="win-bar" aria-hidden="true">
