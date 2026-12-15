@@ -1,11 +1,15 @@
 import Link from "next/link";
-import { Card, Squiggle, Socials, ToolLogos } from "./content";
-import { getFeaturedProjects } from "./code/projects";
+import { Squiggle, Socials, ToolLogos } from "./content";
+import { FEATURED, FeaturedCard } from "./code/featured";
+import { getPost } from "./thoughts/posts";
 import { Education } from "./Education";
 import { Reveal, Annotate } from "./anim";
 
 export default function Home() {
-  const highlights = getFeaturedProjects(4);
+  const highlights = FEATURED.flatMap((f) => {
+    const post = getPost(f.slug);
+    return post ? [{ ...f, post }] : [];
+  });
 
   return (
     <>
@@ -46,9 +50,16 @@ export default function Home() {
               contributor to Apache Texera and Apache Spark. A few things I&apos;ve
               been working on lately:
             </p>
-            <div className="cards">
-              {highlights.map((item) => (
-                <Card key={item.slug} item={item} base="/code" />
+            <div className="feat-grid">
+              {highlights.map(({ slug, cover, post }) => (
+                <FeaturedCard
+                  key={slug}
+                  slug={slug}
+                  title={post.title}
+                  tag={post.tag}
+                  excerpt={post.excerpt}
+                  cover={cover}
+                />
               ))}
             </div>
             <p className="see-all">

@@ -1,6 +1,4 @@
 // Shared content + presentational pieces for the site pages.
-import Link from "next/link";
-import type { Project } from "./code/projects";
 
 export const NAV = [
   { href: "/", label: "Home" },
@@ -130,68 +128,6 @@ export function Squiggle() {
   );
 }
 
-
-/** A box/card that links to the item's own detail page under `base`. */
-export function Card({ item, base }: { item: Project; base: string }) {
-  return (
-    <Link className="card" href={`${base}/${item.slug}`}>
-      <div className="card-top">
-        <h3 className="card-title">
-          {item.title} <span className="arrow">→</span>
-        </h3>
-        {item.period && <span className="card-meta">{item.period}</span>}
-      </div>
-      <p className="card-desc">{item.desc}</p>
-      <div className="tags">
-        {item.tags.map((t) => (
-          <span key={t} className="tag">{t}</span>
-        ))}
-      </div>
-    </Link>
-  );
-}
-
-/** Detail ("work") page body for a research item or project. */
-export function WorkDetail({
-  item,
-  backHref,
-  backLabel,
-}: {
-  item: Project;
-  backHref: string;
-  backLabel: string;
-}) {
-  return (
-    <>
-      <header className="page-hero">
-        <Link className="back-link" href={backHref}>
-          ← {backLabel}
-        </Link>
-        <h1 className="page-title">
-          {item.title}
-          <Squiggle />
-        </h1>
-        {item.period && <p className="page-sub">{item.period}</p>}
-      </header>
-
-      <section className="home-section">
-        <div className="tags detail-tags">
-          {item.tags.map((t) => (
-            <span key={t} className="tag">{t}</span>
-          ))}
-        </div>
-        <div className="post-body prose" dangerouslySetInnerHTML={{ __html: item.html }} />
-        {item.link && (
-          <p>
-            <a className="cta-link" href={item.link} target="_blank" rel="noreferrer">
-              View on GitHub ↗
-            </a>
-          </p>
-        )}
-      </section>
-    </>
-  );
-}
 
 export function GitHubIcon() {
   return (

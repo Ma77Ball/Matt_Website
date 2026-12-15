@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Squiggle, STATS } from "../content";
-import { getGridProjects } from "./projects";
+import { FEATURED, FeaturedCard } from "./featured";
+import { getPost } from "../thoughts/posts";
 import { Reveal } from "../anim";
 
 export const metadata: Metadata = {
@@ -131,7 +132,10 @@ function ForkIcon() {
 
 export default async function CodePage() {
   const token = process.env.GITHUB_TOKEN;
-  const projects = getGridProjects();
+  const featured = FEATURED.flatMap((f) => {
+    const post = getPost(f.slug);
+    return post ? [{ ...f, post }] : [];
+  });
   const [repos, contrib] = await Promise.all([
     Promise.all(REPOS.map((r) => getRepo(r.owner, r.repo, r.logo, r.fallback, token))),
     getContributions(token),
@@ -213,7 +217,8 @@ export default async function CodePage() {
         </section>
       </Reveal>
 
-      {/* Projects (dark app-window cards on the gradient band) */}
+      {/* Featured projects - custom SVG cards that link to the full write-up
+          on the Thoughts page (the single canonical page per project). */}
       <Reveal>
         <section className="band band-alt">
           <div className="band-inner">
@@ -221,34 +226,21 @@ export default async function CodePage() {
               Projects
               <Squiggle />
             </h2>
-            <div className="proj-grid">
-              {projects.map((p) => {
-                const stack = p.stack;
-                return (
-                  <Link key={p.slug} className="proj-window" href={`/code/${p.slug}`}>
-                    <div className="win-bar" aria-hidden="true">
-                      <i /><i /><i />
-                    </div>
-                    <div className="win-preview" aria-hidden="true">
-                      {stack.slice(0, 4).map((s) => (
-                        <img key={s.file} src={`/logos/${s.file}.svg`} alt="" width={52} height={52} />
-                      ))}
-                    </div>
-                    <div className="win-body">
-                      <h3 className="win-name">{p.title}</h3>
-                      <p className="win-desc">{p.desc}</p>
-                      <div className="win-badges">
-                        {stack.map((s) => (
-                          <span key={s.file} className="win-badge">
-                            <img src={`/logos/${s.file}.svg`} alt="" width={18} height={18} />
-                            {s.name}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </Link>
-                );
-              })}
+            <p className="on-band-text">
+              A few I&apos;m most proud of. Each one opens its full write-up over
+              on <Link href="/thoughts">Thoughts</Link>.
+            </p>
+            <div className="feat-grid">
+              {featured.map(({ slug, cover, post }) => (
+                <FeaturedCard
+                  key={slug}
+                  slug={slug}
+                  title={post.title}
+                  tag={post.tag}
+                  excerpt={post.excerpt}
+                  cover={cover}
+                />
+              ))}
             </div>
           </div>
         </section>
