@@ -40,9 +40,9 @@ There is no single way to adapt a model; there is a spectrum of techniques, and 
 
 <svg class="fig od-fig" viewBox="0 0 780 170" role="img" aria-label="Full fine-tuning, LoRA, and distillation trade training cost against footprint">
   <text x="70" y="30" class="cap">training cost / footprint</text>
-  <rect class="barfull" x="60" y="44" width="300" height="26" rx="5"/><text class="wtxt" x="70" y="62">Full fine-tune — all weights trained</text>
-  <rect class="barlora" x="60" y="80" width="150" height="26" rx="5"/><text class="wtxt" x="70" y="98">LoRA — &lt;1% trained</text>
-  <rect class="bardist" x="60" y="116" width="200" height="26" rx="5"/><text class="wtxt" x="70" y="134">Distillation — smaller model entirely</text>
+  <rect class="barfull" x="60" y="44" width="300" height="26" rx="5"/><text class="wtxt" x="70" y="62">Full fine-tune: all weights trained</text>
+  <rect class="barlora" x="60" y="80" width="150" height="26" rx="5"/><text class="wtxt" x="70" y="98">LoRA: &lt;1% trained</text>
+  <rect class="bardist" x="60" y="116" width="200" height="26" rx="5"/><text class="wtxt" x="70" y="134">Distillation: smaller model entirely</text>
   <text x="620" y="62" class="cap">heaviest, highest fidelity</text>
   <text x="620" y="98" class="cap">cheap to train, specialize fast</text>
   <text x="620" y="134" class="cap">cheapest to run on-device</text>
@@ -67,10 +67,10 @@ LoRA is the workhorse that makes tuning on modest hardware practical, and the id
   <rect class="frozenb" x="120" y="50" width="200" height="80" rx="12"/>
   <rect class="frozen" x="138" y="68" width="60" height="44" rx="5"/>
   <rect class="frozen" x="208" y="68" width="60" height="44" rx="5"/>
-  <text class="txt" x="220" y="40" text-anchor="middle">Base model — frozen</text>
+  <text class="txt" x="220" y="40" text-anchor="middle">Base model: frozen</text>
   <text class="lock" x="290" y="46" text-anchor="middle">🔒</text>
   <rect class="adapter" x="430" y="68" width="150" height="44" rx="10"/><text class="wtxt" x="505" y="95" text-anchor="middle">LoRA adapter</text>
-  <text class="txt" x="505" y="40" text-anchor="middle">Trained — tiny</text>
+  <text class="txt" x="505" y="40" text-anchor="middle">Trained: tiny</text>
   <path class="edge" d="M320,90 H428" marker-end="url(#od-ah)"/>
   <text x="505" y="135" text-anchor="middle" class="cap">&lt; 1% of parameters updated</text>
   <text x="375" y="78" text-anchor="middle" class="cap" style="font-size:10px">adds to</text>

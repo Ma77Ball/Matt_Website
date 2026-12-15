@@ -110,13 +110,13 @@ Everything hangs off the same principle: the locked API is the only way in for a
   <rect class="layer" x="550" y="24" width="160" height="46" rx="9"/><text class="ltxt" x="630" y="46" text-anchor="middle">Web board</text><text class="cap" x="630" y="62" text-anchor="middle">React · the human</text>
   <path class="edge" d="M150,70 V108" marker-end="url(#mc-ah)"/>
   <path class="edge" d="M630,70 V108" marker-end="url(#mc-ah)"/>
-  <rect class="eng" x="70" y="110" width="640" height="40" rx="9"/><text class="etxt" x="390" y="135" text-anchor="middle">Locked HTTP API — read + propose only</text>
+  <rect class="eng" x="70" y="110" width="640" height="40" rx="9"/><text class="etxt" x="390" y="135" text-anchor="middle">Locked HTTP API: read + propose only</text>
   <path class="edge" d="M390,150 V186" marker-end="url(#mc-ah)"/>
   <rect class="layer" x="150" y="188" width="480" height="104" rx="12"/><text class="ltxt" x="390" y="210" text-anchor="middle">Rust engine (single binary)</text>
   <rect class="inner" x="175" y="224" width="200" height="50" rx="8"/><text class="ltxt" x="275" y="247" text-anchor="middle" style="font-size:12px">Plugin host</text><text class="cap" x="275" y="263" text-anchor="middle">discovered from disk</text>
   <rect class="inner" x="405" y="224" width="200" height="50" rx="8"/><text class="ltxt" x="505" y="247" text-anchor="middle" style="font-size:12px">Proposal store</text><text class="cap" x="505" y="263" text-anchor="middle">pending diffs</text>
   <path class="edge" d="M390,292 V322" marker-end="url(#mc-ah)"/>
-  <rect class="layer" x="290" y="324" width="200" height="22" rx="6"/><text class="cap" x="390" y="339" text-anchor="middle">Projects / git — written only on approval</text>
+  <rect class="layer" x="290" y="324" width="200" height="22" rx="6"/><text class="cap" x="390" y="339" text-anchor="middle">Projects / git: written only on approval</text>
 </svg>
 
 The engine is written in **Rust**, chosen for a small, fast, single-binary footprint you can stand up on your own box without dragging in a runtime and a dependency tree. Three pieces do the work. The **plugin host** discovers capabilities from disk and serves them at runtime, so the cockpit can gain new abilities without a rebuild - the system is extensible by dropping something in, not by recompiling it. The **proposal store** holds every agent-authored change as a pending diff that does nothing until a human acts on it; it is, in a sense, the physical embodiment of the "propose, don't apply" rule. And the **token model** means wiring up a new project or a new agent is a matter of issuing a scoped credential, not reconfiguring the whole system - one identity works across every project you run.

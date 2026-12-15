@@ -51,7 +51,7 @@ The second is **write-first**. The old adage held that code is read far more oft
 Put those two bets together and they invert the order in which you look at things. Traditional review starts you at the bottom - the raw code - and asks you to work upward toward meaning, reconstructing intent from implementation. Echelon starts you at meaning and lets you descend only as far as the change actually warrants. Most of the time you confirm the behavior is right and move on; occasionally you drop all the way to the executed values of a tricky function. The depth is yours to choose, change by change.
 
 <svg class="fig ec-fig" viewBox="0 0 760 300" role="img" aria-label="Review depth inverts: start at behaviors, then code, then execution">
-  <text x="380" y="26" text-anchor="middle" class="side">START HERE — descend only when needed ↓</text>
+  <text x="380" y="26" text-anchor="middle" class="side">START HERE: descend only when needed ↓</text>
   <rect class="b1" x="80" y="48" width="600" height="60" rx="10"/>
   <text x="380" y="74" text-anchor="middle" class="lbl">BEHAVIORS</text>
   <text x="380" y="94" text-anchor="middle" class="sub">the spec, in plain language, with an AI verdict</text>

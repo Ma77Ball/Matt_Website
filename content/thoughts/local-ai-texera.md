@@ -45,13 +45,13 @@ The quietest and most consequential cost of cloud AI is not the per-call fee - i
     <marker id="la-ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path class="ah" d="M0,0 L7,3 L0,6 z"/></marker>
     <marker id="la-ahr" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path class="ahr" d="M0,0 L7,3 L0,6 z"/></marker>
   </defs>
-  <text x="195" y="24" text-anchor="middle" class="cap">Cloud by default — data leaves the building</text>
+  <text x="195" y="24" text-anchor="middle" class="cap">Cloud by default: data leaves the building</text>
   <rect class="box" x="40" y="44" width="110" height="46" rx="9"/><text class="txt" x="95" y="72" text-anchor="middle">Your data</text>
   <rect class="cloud" x="280" y="44" width="110" height="46" rx="9"/><text class="wtxt" x="335" y="72" text-anchor="middle">Vendor GPU</text>
   <path class="edger" d="M150,60 H278" marker-end="url(#la-ahr)"/>
   <path class="edger" d="M280,80 H152" marker-end="url(#la-ahr)"/>
   <text x="215" y="54" text-anchor="middle" class="cap" style="font-size:10px">public internet</text>
-  <text x="585" y="24" text-anchor="middle" class="cap">Local AI — data never crosses the line</text>
+  <text x="585" y="24" text-anchor="middle" class="cap">Local AI: data never crosses the line</text>
   <line class="barrier" x1="470" y1="40" x2="470" y2="210"/>
   <rect class="box" x="500" y="44" width="110" height="46" rx="9"/><text class="txt" x="555" y="72" text-anchor="middle">Your data</text>
   <rect class="local" x="640" y="44" width="110" height="46" rx="9"/><text class="wtxt" x="695" y="72" text-anchor="middle">Local model</text>

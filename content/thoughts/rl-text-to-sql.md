@@ -70,13 +70,13 @@ RL's strength - judging by outcome - is also its central difficulty here. "Did t
 **Reward shaping** is the technique that fixes this. Instead of a single far-off payoff, you structure intermediate signal so the agent gets usable feedback as it goes - turning one distant reward into a trail of smaller ones that point in the right direction. The agent learns which partial moves tend toward correct, cheap queries long before it ever completes one, which is what makes the problem tractable.
 
 <svg class="fig rl-fig" viewBox="0 0 780 150" role="img" aria-label="Sparse reward versus shaped reward across the steps of building a query">
-  <text class="cap" x="60" y="30">sparse reward — signal only at the end</text>
+  <text class="cap" x="60" y="30">sparse reward: signal only at the end</text>
   <rect class="sparse" x="60" y="40" width="80" height="20" rx="4"/>
   <rect class="sparse" x="150" y="40" width="80" height="20" rx="4"/>
   <rect class="sparse" x="240" y="40" width="80" height="20" rx="4"/>
   <rect class="shaped" x="330" y="40" width="80" height="20" rx="4"/>
   <text class="cap" x="420" y="56">← one payoff, far away</text>
-  <text class="cap" x="60" y="100">shaped reward — signal along the way</text>
+  <text class="cap" x="60" y="100">shaped reward: signal along the way</text>
   <rect class="shaped" x="60" y="110" width="80" height="20" rx="4"/>
   <rect class="shaped" x="150" y="110" width="80" height="20" rx="4"/>
   <rect class="shaped" x="240" y="110" width="80" height="20" rx="4"/>

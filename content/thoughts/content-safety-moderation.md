@@ -64,8 +64,8 @@ The reason the layer screens more than one kind of interaction is that the threa
 
 | | User ↔ user | User ↔ agent |
 | --- | --- | --- |
-| Classic threat | Harassment and abusive content between people | — |
-| New threat | — | Abuse aimed at an agent; unsafe generated output; manipulation |
+| Classic threat | Harassment and abusive content between people | n/a |
+| New threat | n/a | Abuse aimed at an agent; unsafe generated output; manipulation |
 | Why it's easy to miss | Well understood, often already handled | A newer surface, frequently left unguarded |
 | What the layer does | Screens messages flowing between users | Screens what users send *to* agents and what agents send *back* |
 
