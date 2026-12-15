@@ -207,7 +207,7 @@ em {
   justify-content: space-between;
   align-items: center;
   gap: 48px;
-  padding: 56px 0 8px;
+  padding: 0 0 8px;
 }
 
 .greeting {
@@ -240,7 +240,7 @@ em {
     flex-direction: column-reverse;
     align-items: flex-start;
     gap: 28px;
-    padding-top: 44px;
+    padding-top: 0;
   }
   .hero-photo {
     width: 160px;
@@ -255,7 +255,7 @@ em {
   }
   .hero {
     gap: 0;
-    padding-top: 36px;
+    padding-top: 0;
   }
   .greeting {
     font-size: 2.4rem;
@@ -314,7 +314,13 @@ em {
 }
 
 .page-hero {
-  padding: 52px 0 0;
+  padding: 0;
+}
+
+/* Keep the first section as close under the page title as the code page's
+   featured block sits under its heading, instead of the full 84px gap. */
+.page-hero + .home-section {
+  margin-top: 40px;
 }
 
 .back-link {
@@ -1524,7 +1530,7 @@ a.feat-card:hover .feat-title .arrow {
 /* ---- Thoughts post (markdown) page ---- */
 .post {
   max-width: none;
-  padding: 52px 0 40px;
+  padding: 0 0 40px;
 }
 
 /* Diagram banner at the top of an article */
