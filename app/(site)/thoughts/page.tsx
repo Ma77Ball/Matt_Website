@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Squiggle } from "../content";
 import { Reveal, Cover, TiltCard } from "../anim";
+import { ProjectDiagram } from "../diagrams";
 import { getAllPosts, formatDate } from "./posts";
 
 export const metadata: Metadata = {
@@ -11,7 +12,6 @@ export const metadata: Metadata = {
 
 export default function ThoughtsPage() {
   const posts = getAllPosts();
-  const total = String(posts.length).padStart(2, "0");
 
   return (
     <>
@@ -20,7 +20,6 @@ export default function ThoughtsPage() {
           Thoughts
           <Squiggle />
         </h1>
-        <p className="page-sub">Writing and notes on AI, data systems, and building software.</p>
       </header>
 
       <section className="home-section">
@@ -45,10 +44,8 @@ export default function ThoughtsPage() {
                       <Cover>
                         <div className={`tcard-cover-bg cover-${cover}`} />
                       </Cover>
+                      <ProjectDiagram slug={t.slug} />
                       <span className="tcard-tag">{t.tag}</span>
-                      <span className="tcard-num">
-                        TH.{String(i + 1).padStart(2, "0")} / {total}
-                      </span>
                       <span className="tcard-read">Read →</span>
                     </div>
                     <div className="tcard-body">

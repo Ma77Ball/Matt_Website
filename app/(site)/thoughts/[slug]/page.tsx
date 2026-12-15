@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Reveal } from "../../anim";
+import { DIAGRAMS, ProjectDiagram } from "../../diagrams";
 import { getAllPosts, getPost, formatDate } from "../posts";
 
 type Params = { params: { slug: string } };
@@ -30,12 +31,17 @@ export default function PostPage({ params }: Params) {
         <Link className="post-back" href="/thoughts">
           ← All thoughts
         </Link>
+        {DIAGRAMS[post.slug] && (
+          <div className={`post-hero cover-${post.cover ?? 0}`}>
+            <ProjectDiagram slug={post.slug} />
+          </div>
+        )}
         <div className="post-meta">
           <span className="post-tag">{post.tag}</span>
           <span className="post-date">{formatDate(post.date)}</span>
         </div>
         <h1 className="post-title">{post.title}</h1>
-        <div className="post-body prose" dangerouslySetInnerHTML={{ __html: post.html }} />
+        <div className="post-body" dangerouslySetInnerHTML={{ __html: post.html }} />
       </article>
     </Reveal>
   );
