@@ -27,7 +27,7 @@ export default function Home() {
           <p className="prose">
             I build database and data systems, and I care most about who
             actually gets to use them. A lot of my work is about lowering the
-            barrier &mdash; wrapping powerful, low-level data tooling in low- and
+            barrier, wrapping powerful, low-level data tooling in low- and
             no-code interfaces so it reaches people who aren&apos;t engineers. AI
             is a big part of how I get there, but the system and the person using
             it always come first.

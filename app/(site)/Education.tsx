@@ -31,7 +31,7 @@ export function Education() {
               </div>
             </div>
             <span className="edu-chevron" aria-hidden="true">
-              {isOpen ? "–" : "+"}
+              {isOpen ? "-" : "+"}
             </span>
           </button>
         );
