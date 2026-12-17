@@ -1,0 +1,3 @@
+[submodule "resume-source"]
+	path = resume-source
+	url = git@github.com:Matthew-G-Ball/MBResume.git

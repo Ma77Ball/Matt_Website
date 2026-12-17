@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/sync-resume.mjs",
     "build": "next build",
+    "sync-resume": "node scripts/sync-resume.mjs",
     "start": "next start"
   },
   "dependencies": {
