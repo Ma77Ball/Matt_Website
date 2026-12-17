@@ -1,17 +1,20 @@
-// The four featured projects on /code and the homepage. Each card shows the
-// project's shared diagram (from ../diagrams) on a gradient cover and links to
-// the project's full write-up on the Thoughts page (the single canonical page).
+// The featured projects: all six show on /code, the first three on the
+// homepage (the homepage slices this list). Each card shows the project's
+// shared diagram (from ../diagrams) on a gradient cover and links to the
+// project's full write-up on the Thoughts page (the single canonical page).
 import Link from "next/link";
 import { DIAGRAMS } from "../diagrams";
 
 export type Featured = { slug: string; cover: number };
 
-// Order here is the display order on /code and the homepage.
+// Order here is the display order on /code; the homepage shows the first three.
 export const FEATURED: Featured[] = [
   { slug: "mcd", cover: 0 },
   { slug: "echelon", cover: 1 },
   { slug: "texera-vector-search", cover: 2 },
   { slug: "local-ai-texera", cover: 0 },
+  { slug: "texera-observability", cover: 1 },
+  { slug: "ai-data-workflow-benchmark", cover: 2 },
 ];
 
 export function FeaturedCard({

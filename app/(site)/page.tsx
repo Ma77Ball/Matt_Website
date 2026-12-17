@@ -6,7 +6,7 @@ import { Education } from "./Education";
 import { Reveal, Annotate } from "./anim";
 
 export default function Home() {
-  const highlights = FEATURED.flatMap((f) => {
+  const highlights = FEATURED.slice(0, 3).flatMap((f) => {
     const post = getPost(f.slug);
     return post ? [{ ...f, post }] : [];
   });
