@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const src = join(root, "resume-source", "cv", "main.pdf");
+const src = join(root, "resume-source", "main.pdf");
 const dest = join(root, "public", "resume.pdf");
 
 if (!existsSync(src)) {
