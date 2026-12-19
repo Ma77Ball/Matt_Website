@@ -152,9 +152,7 @@ export default async function CodePage() {
             <Squiggle />
           </h2>
           <p className="prose">
-            Contributing to open source is easily my favorite part of the work.
-            I enjoy Shipping improvements that other people build, use, and 
-	    learning from the maintainers who review them.
+            Contributing to open source is easily my favorite part of the work. I enjoy shipping improvements that other people build on and use, and learning from the maintainers who review them.
           </p>
           <div className="featured-grid">
             {repos.map((r) => (
@@ -210,10 +208,8 @@ export default async function CodePage() {
             ))}
           </div>
           <p className="prose contrib-note">
-            Beyond the numbers, most of that work lives on a handful of projects
-            I genuinely care about - reviewing pull requests, mentoring
-            first-time contributors, and keeping the build and tooling healthy 
-	    so the next person has an easier time.           </p>
+            Beyond the numbers, most of that work lives on a handful of projects I genuinely care about - reviewing pull requests, mentoring first-time contributors, and keeping the build and tooling healthy so the next person has an easier time.
+          </p>
         </section>
       </Reveal>
 
@@ -226,10 +222,6 @@ export default async function CodePage() {
               Projects
               <Squiggle />
             </h2>
-            <p className="on-band-text">
-              A few I&apos;m most proud of. Each one opens its full write-up over
-              on <Link href="/thoughts">Thoughts</Link>.
-            </p>
             <div className="feat-grid">
               {featured.map(({ slug, cover, post }) => (
                 <FeaturedCard

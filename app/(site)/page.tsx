@@ -25,10 +25,8 @@ export default function Home() {
             <Annotate><em>open-source contributor</em></Annotate> based in Irvine, CA.
           </p>
           <p className="prose">
-            I build database and data systems, and I care most about who
-            actually gets to use them. A lot of my work is about lowering the
-            barrier, wrapping powerful, low-level data tooling in low- and
-            no-code interfaces so it reaches people who aren&apos;t engineers.           </p>
+            I'm a Ph.D. student at UC Irvine advised by Prof. Chen Li, and an active contributor to Apache Texera and Apache Spark. I build databases, data systems, and the complex applications on top of them, focused on making hard tasks simpler for the people who use them.
+          </p>
           <Socials />
         </div>
         <img className="hero-photo" src="/profileImage.webp" alt="Matthew Ball" width={320} height={320} />
@@ -43,9 +41,7 @@ export default function Home() {
               <Squiggle />
             </h2>
             <p className="on-band-text">
-              A Ph.D. student at UC Irvine advised by Prof. Chen Li, and an active
-              contributor to Apache Texera and Apache Spark. A few things I&apos;ve
-              been working on lately:
+              A few things I&apos;ve been working on lately:
             </p>
             <div className="feat-grid">
               {highlights.map(({ slug, cover, post }) => (
