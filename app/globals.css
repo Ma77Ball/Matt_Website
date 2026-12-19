@@ -15,7 +15,9 @@
   --heading: #0f1620;
   --on-band-sub: rgba(15, 22, 32, 0.78);
   --tag-band-bg: rgba(15, 22, 32, 0.08);
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    monospace;
   --maxw: 1120px;
 }
 
@@ -76,7 +78,13 @@ em {
 /* ---------- Header gradient banner ---------- */
 .header-band {
   position: relative;
-  background: linear-gradient(112deg, var(--grad-blue) 0%, var(--grad-teal) 34%, var(--grad-yellow) 66%, var(--grad-pink) 100%);
+  background: linear-gradient(
+    112deg,
+    var(--grad-blue) 0%,
+    var(--grad-teal) 34%,
+    var(--grad-yellow) 66%,
+    var(--grad-pink) 100%
+  );
   color: #fff;
 }
 
@@ -148,7 +156,9 @@ em {
   opacity: 0;
   transform: scaleX(0.4);
   transform-origin: left;
-  transition: opacity 0.15s ease, transform 0.15s ease;
+  transition:
+    opacity 0.15s ease,
+    transform 0.15s ease;
 }
 
 .nav a:hover::after,
@@ -174,7 +184,11 @@ em {
   color: var(--heading);
   cursor: pointer;
   font: inherit;
-  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease, transform 0.2s ease;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease,
+    transform 0.2s ease;
 }
 
 .theme-toggle:hover {
@@ -295,7 +309,9 @@ em {
 .socials a {
   color: var(--muted);
   display: inline-flex;
-  transition: color 0.15s ease, transform 0.15s ease;
+  transition:
+    color 0.15s ease,
+    transform 0.15s ease;
 }
 
 .socials a:hover {
@@ -402,7 +418,13 @@ em {
   margin: 44px 0;
   padding: 114px 0;
   color: #fff;
-  background: linear-gradient(112deg, var(--grad-blue) 0%, var(--grad-teal) 34%, var(--grad-yellow) 66%, var(--grad-pink) 100%);
+  background: linear-gradient(
+    112deg,
+    var(--grad-blue) 0%,
+    var(--grad-teal) 34%,
+    var(--grad-yellow) 66%,
+    var(--grad-pink) 100%
+  );
 }
 
 .band::before {
@@ -456,13 +478,6 @@ em {
   }
 }
 
-.on-band-text {
-  color: var(--on-band-sub);
-  font-size: 1.12rem;
-  max-width: 60ch;
-  margin-bottom: 24px;
-}
-
 /* ---------- Cards / boxes ---------- */
 .cards {
   display: grid;
@@ -478,7 +493,10 @@ em {
   border: 2px dashed rgba(242, 165, 28, 0.5);
   border-radius: 12px;
   padding: 24px;
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
 }
 
 a.card:hover {
@@ -581,7 +599,9 @@ a.card:hover .card-title .arrow {
   border: 1px solid var(--border);
   border-radius: 14px;
   overflow: hidden;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 a.feat-card:hover {
@@ -785,7 +805,9 @@ a.feat-card:hover .feat-title .arrow {
   cursor: pointer;
   font: inherit;
   color: inherit;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .edu-item:hover {
@@ -893,7 +915,9 @@ a.feat-card:hover .feat-title .arrow {
   border-radius: 16px;
   overflow: hidden;
   color: var(--text);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease,
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
     border-color 0.3s ease;
 }
 
@@ -924,9 +948,15 @@ a.feat-card:hover .feat-title .arrow {
   transform: scale(1.09);
 }
 
-.cover-0 { background: linear-gradient(135deg, #8fd6ee, #12a5b4); }
-.cover-1 { background: linear-gradient(135deg, #f6cf3f, #f97316); }
-.cover-2 { background: linear-gradient(135deg, #f0574f, #c9315f); }
+.cover-0 {
+  background: linear-gradient(135deg, #8fd6ee, #12a5b4);
+}
+.cover-1 {
+  background: linear-gradient(135deg, #f6cf3f, #f97316);
+}
+.cover-2 {
+  background: linear-gradient(135deg, #f0574f, #c9315f);
+}
 
 /* Project diagram overlaid on a Thoughts-card cover (behind the corner labels) */
 .proj-diagram {
@@ -979,7 +1009,9 @@ a.feat-card:hover .feat-title .arrow {
   color: #0d1524;
   opacity: 0;
   transform: translateX(-6px);
-  transition: opacity 0.28s ease, transform 0.28s ease;
+  transition:
+    opacity 0.28s ease,
+    transform 0.28s ease;
 }
 
 .tcard:hover .tcard-read {
@@ -1105,9 +1137,13 @@ a.feat-card:hover .feat-title .arrow {
   padding: 26px 24px 20px;
   color: var(--text);
   border: 4px solid transparent;
-  background: linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
-    linear-gradient(135deg, var(--purple), var(--yellow), var(--teal)) border-box;
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  background:
+    linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
+    linear-gradient(135deg, var(--purple), var(--yellow), var(--teal))
+      border-box;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .repo-card:hover {
@@ -1213,7 +1249,9 @@ a.feat-card:hover .feat-title .arrow {
   overflow: hidden;
   color: #fff;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease;
 }
 
 .proj-window:hover {
@@ -1233,9 +1271,15 @@ a.feat-card:hover .feat-title .arrow {
   border-radius: 50%;
 }
 
-.win-bar i:nth-child(1) { background: #7b16ff; }
-.win-bar i:nth-child(2) { background: #09cbcb; }
-.win-bar i:nth-child(3) { background: #22d3a6; }
+.win-bar i:nth-child(1) {
+  background: #7b16ff;
+}
+.win-bar i:nth-child(2) {
+  background: #09cbcb;
+}
+.win-bar i:nth-child(3) {
+  background: #22d3a6;
+}
 
 .win-preview {
   display: flex;
@@ -1386,8 +1430,20 @@ a.feat-card:hover .feat-title .arrow {
   inset: 0;
   background-image: radial-gradient(var(--purple) 1.2px, transparent 1.4px);
   background-size: 6px 6px;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 42%, #000 58%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 42%, #000 58%, transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 42%,
+    #000 58%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 42%,
+    #000 58%,
+    transparent 100%
+  );
   -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
   -webkit-mask-size: 320% 100%;
@@ -1395,9 +1451,15 @@ a.feat-card:hover .feat-title .arrow {
   animation: dotsweep 2.6s ease-in-out infinite;
 }
 
-.cstat:nth-child(2) .cstat-dots::after { animation-delay: 0.35s; }
-.cstat:nth-child(3) .cstat-dots::after { animation-delay: 0.7s; }
-.cstat:nth-child(4) .cstat-dots::after { animation-delay: 1.05s; }
+.cstat:nth-child(2) .cstat-dots::after {
+  animation-delay: 0.35s;
+}
+.cstat:nth-child(3) .cstat-dots::after {
+  animation-delay: 0.7s;
+}
+.cstat:nth-child(4) .cstat-dots::after {
+  animation-delay: 1.05s;
+}
 
 @keyframes dotsweep {
   0% {
@@ -1424,12 +1486,6 @@ a.feat-card:hover .feat-title .arrow {
   line-height: 1.35;
   padding-top: 4px;
   color: var(--text);
-}
-
-.contrib-note {
-  grid-column: 1 / -1;
-  margin-top: 28px;
-  max-width: 74ch;
 }
 
 .proj-list {
@@ -1474,7 +1530,6 @@ a.feat-card:hover .feat-title .arrow {
   background: var(--tag-band-bg);
 }
 
-
 .header-band,
 .band {
   background-size: 220% 220%;
@@ -1482,13 +1537,20 @@ a.feat-card:hover .feat-title .arrow {
 }
 
 @keyframes gradShift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .header-band,
-  .band { animation: none; }
+  .band {
+    animation: none;
+  }
 
   * {
     scroll-behavior: auto !important;

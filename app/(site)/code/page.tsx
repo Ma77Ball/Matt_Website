@@ -192,8 +192,8 @@ export default async function CodePage() {
             </h2>
             <p className="prose">
               {live
-                ? "My open-source contributions over the past year, pulled live from GitHub."
-                : "A snapshot of my open-source work over the past year."}
+                ? "My open-source work over the past year, pulled live from GitHub: mostly reviewing pull requests, mentoring new contributors, and keeping projects healthy."
+                : "A snapshot of my open-source work over the past year: mostly reviewing pull requests, mentoring new contributors, and keeping projects healthy."}
             </p>
           </div>
           <div className="contrib-grid">
@@ -207,9 +207,6 @@ export default async function CodePage() {
               </div>
             ))}
           </div>
-          <p className="prose contrib-note">
-            Beyond the numbers, most of that work lives on a handful of projects I genuinely care about - reviewing pull requests, mentoring first-time contributors, and keeping the build and tooling healthy so the next person has an easier time.
-          </p>
         </section>
       </Reveal>
 
