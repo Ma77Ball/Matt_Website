@@ -40,9 +40,6 @@ export default function Home() {
               What I&apos;m up to
               <Squiggle />
             </h2>
-            <p className="on-band-text">
-              A few things I&apos;ve been working on lately:
-            </p>
             <div className="feat-grid">
               {highlights.map(({ slug, cover, post }) => (
                 <FeaturedCard
