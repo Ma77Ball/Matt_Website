@@ -1,5 +1,5 @@
 ---
-title: "Echelon - Test-First Code Review"
+title: "Vantage - Test-First Code Review"
 date: "2026-10-01"
 tag: "Dev Tools"
 excerpt: "A code-review platform that opens a PR as plain-language behaviors with an AI verdict up top, revealing the code only when you choose to go deeper."
@@ -34,13 +34,13 @@ Code review has looked essentially the same for fifteen years. You open a pull r
 
 This made sense when writing code was the expensive part. If a human labored to produce every line, then every line was a considered decision worth a reviewer's eyes, and the diff was a faithful record of those decisions. But that assumption is quietly collapsing. When an agent can generate a thousand lines in a minute, the diff stops being a record of deliberate choices and becomes something more like output - voluminous, mostly routine, and occasionally hiding one decision that actually matters. Reviewing it line by line is both more work and less valuable than it used to be.
 
-**Echelon** is a code-review platform built for that shift. Instead of opening a pull request as its diff, it opens it as its *behaviors* - the test cases, read as a plain-language specification, with an AI verdict sitting at the top - and lets you descend into the actual code only when, and only as far as, a given change requires. The raw diff is still there, one keystroke away. It is just no longer the first thing you look at, because it is no longer the thing most worth your attention.
+**Vantage** is a code-review platform built for that shift. Instead of opening a pull request as its diff, it opens it as its *behaviors* - the test cases, read as a plain-language specification, with an AI verdict sitting at the top - and lets you descend into the actual code only when, and only as far as, a given change requires. The raw diff is still there, one keystroke away. It is just no longer the first thing you look at, because it is no longer the thing most worth your attention.
 
 ## Two bets about where review is heading
 
-Echelon rests on two convictions about how AI is changing the economics of software, and the whole design follows from them.
+Vantage rests on two convictions about how AI is changing the economics of software, and the whole design follows from them.
 
-The first is **test-first**. AI is now genuinely good at the local question - "is this line correct, is it clean, does it follow the pattern?" That is exactly the kind of judgment a model can make reliably, which means it is exactly the kind of judgment a human no longer needs to spend scarce attention on. What AI is *not* reliably good at, and what therefore remains a human responsibility, is the question one level up: are we testing the right behavior at all? Is this the correct thing for the code to do? So Echelon makes the tests - the executable statement of intended behavior - the front door, and pushes the line-level verdict to an AI that renders it before you even start.
+The first is **test-first**. AI is now genuinely good at the local question - "is this line correct, is it clean, does it follow the pattern?" That is exactly the kind of judgment a model can make reliably, which means it is exactly the kind of judgment a human no longer needs to spend scarce attention on. What AI is *not* reliably good at, and what therefore remains a human responsibility, is the question one level up: are we testing the right behavior at all? Is this the correct thing for the code to do? So Vantage makes the tests - the executable statement of intended behavior - the front door, and pushes the line-level verdict to an AI that renders it before you even start.
 
 The second is **write-first**. The old adage held that code is read far more often than it is written, which justified optimizing everything for the reader. AI inverts the ratio: writing is now cheap and fast, so the scarce, valuable human act is no longer *reading* someone else's lines but *authoring and confirming intent*. A review tool built for this world should optimize for expressing and checking what a change is supposed to do, not for decoding how it does it.
 
@@ -48,7 +48,7 @@ The second is **write-first**. The old adage held that code is read far more oft
 
 ## The inversion, made concrete
 
-Put those two bets together and they invert the order in which you look at things. Traditional review starts you at the bottom - the raw code - and asks you to work upward toward meaning, reconstructing intent from implementation. Echelon starts you at meaning and lets you descend only as far as the change actually warrants. Most of the time you confirm the behavior is right and move on; occasionally you drop all the way to the executed values of a tricky function. The depth is yours to choose, change by change.
+Put those two bets together and they invert the order in which you look at things. Traditional review starts you at the bottom - the raw code - and asks you to work upward toward meaning, reconstructing intent from implementation. Vantage starts you at meaning and lets you descend only as far as the change actually warrants. Most of the time you confirm the behavior is right and move on; occasionally you drop all the way to the executed values of a tricky function. The depth is yours to choose, change by change.
 
 <svg class="fig ec-fig" viewBox="0 0 760 300" role="img" aria-label="Review depth inverts: start at behaviors, then code, then execution">
   <text x="380" y="26" text-anchor="middle" class="side">START HERE: descend only when needed ↓</text>
@@ -63,9 +63,9 @@ Put those two bets together and they invert the order in which you look at thing
   <text x="380" y="258" text-anchor="middle" class="sub">real values, step by step</text>
 </svg>
 
-The difference is not cosmetic, because it changes what a reviewer's time buys. A diff tells you *what changed*; a behavior tells you *what the change is supposed to do*. Those are different questions, and only the second one is really a judgment call worth a human. Echelon leads with it.
+The difference is not cosmetic, because it changes what a reviewer's time buys. A diff tells you *what changed*; a behavior tells you *what the change is supposed to do*. Those are different questions, and only the second one is really a judgment call worth a human. Vantage leads with it.
 
-| | Traditional review | Echelon |
+| | Traditional review | Vantage |
 | --- | --- | --- |
 | Front door | The raw diff | The behaviors (tests as a spec) |
 | First question | "What lines changed?" | "Is this the right behavior to test?" |
@@ -74,7 +74,7 @@ The difference is not cosmetic, because it changes what a reviewer's time buys. 
 | Data shown | Whatever the demo faked | Only real, generated output |
 | AI's role | A comment, maybe | A verdict up top, before you start |
 
-Concretely, for each behavior Echelon shows its test source - the original versus the new version when a test changed, or just the new design when it's a new test - alongside every *other* test that exercises the same code, and only then the diff itself. One principle it holds to strictly: there are no synthetic fixtures. The interface only ever renders real, generated data, because a review tool that shows you made-up examples is teaching you to trust a picture instead of the system.
+Concretely, for each behavior Vantage shows its test source - the original versus the new version when a test changed, or just the new design when it's a new test - alongside every *other* test that exercises the same code, and only then the diff itself. One principle it holds to strictly: there are no synthetic fixtures. The interface only ever renders real, generated data, because a review tool that shows you made-up examples is teaching you to trust a picture instead of the system.
 
 ## Four ways to read a change
 
@@ -112,6 +112,6 @@ For repositories whose tests run in-process under Node, the Flow view goes a ste
 
 ## Proving it on something hard
 
-Echelon ships pointed at a genuine, large Apache Texera observability pull request - a change on the order of a thousand-plus lines, the kind where a handful of real behavioral decisions are buried inside a mountain of mechanical diff. That choice is deliberate. The entire claim of the project is that behavior-first review pays off *most* exactly when the diff is too big to hold in your head, so the thing it demonstrates itself on is a genuinely hard case rather than a tidy toy. If the approach works there, the wall-of-diff problem it was built to solve is one it has actually met.
+Vantage ships pointed at a genuine, large Apache Texera observability pull request - a change on the order of a thousand-plus lines, the kind where a handful of real behavioral decisions are buried inside a mountain of mechanical diff. That choice is deliberate. The entire claim of the project is that behavior-first review pays off *most* exactly when the diff is too big to hold in your head, so the thing it demonstrates itself on is a genuinely hard case rather than a tidy toy. If the approach works there, the wall-of-diff problem it was built to solve is one it has actually met.
 
-<div class="ec-note"><b>The shift:</b> review the behavior first, drill into the code second. When writing code is cheap, the valuable human act is confirming the change does the right thing - so that is what Echelon puts in front of you, and the raw diff waits, one keystroke deeper, for the moments you actually need it.</div>
+<div class="ec-note"><b>The shift:</b> review the behavior first, drill into the code second. When writing code is cheap, the valuable human act is confirming the change does the right thing - so that is what Vantage puts in front of you, and the raw diff waits, one keystroke deeper, for the moments you actually need it.</div>

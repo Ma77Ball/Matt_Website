@@ -1,5 +1,5 @@
 ---
-title: "MCD - Agent Cockpit"
+title: "Bridge - Agent Cockpit"
 date: "2026-12-01"
 tag: "Systems"
 excerpt: "A self-hosted board for working with AI agents on your own compute, where every change an agent makes is a proposal a human approves."
@@ -53,13 +53,13 @@ The current generation of agents has crossed that line. They are genuinely capab
 
 Most tools resolve this tension by picking a side. Some trust the agent more or less completely and hope the guardrails hold; the failure mode there is an agent that quietly does the wrong thing to something you cared about. Others sandbox it so aggressively that it can read a little and change nothing of consequence; the failure mode there is a tool too timid to be worth the setup. Neither is satisfying, because both are answering the wrong question. The question isn't "how much do we trust the agent?" It's "how do we get the agent's leverage while keeping a human's judgment on the one step that actually matters?"
 
-**MCD** is my answer. It is a self-hosted cockpit for working with agents on your own compute, built around a single, unglamorous rule: an agent can do the work, but a human approves what lands.
+**Bridge** is my answer. It is a self-hosted cockpit for working with agents on your own compute, built around a single, unglamorous rule: an agent can do the work, but a human approves what lands.
 
 <div class="mc-pull">The useful thing an agent can do and the dangerous thing are the same thing. So don't choose between them - put a human on the one step where it counts.</div>
 
 ## Drawing the line in the right place
 
-The core design move in MCD is to split an agent's abilities into two tiers that are kept rigidly apart. One tier is everything an agent can do freely, because none of it changes the world irreversibly: reading code, reasoning about it, and *proposing* changes. The other tier is the small set of actions that actually commit something - and those are reserved for a person. The agent never crosses from one tier to the other on its own, no matter what it decides it wants to do.
+The core design move in Bridge is to split an agent's abilities into two tiers that are kept rigidly apart. One tier is everything an agent can do freely, because none of it changes the world irreversibly: reading code, reasoning about it, and *proposing* changes. The other tier is the small set of actions that actually commit something - and those are reserved for a person. The agent never crosses from one tier to the other on its own, no matter what it decides it wants to do.
 
 <div class="mc-trust">
   <section class="mc-can">
@@ -102,7 +102,7 @@ What makes this workable rather than tedious is that the review step is where th
 
 Everything hangs off the same principle: the locked API is the only way in for an agent, and it sits in front of an engine that treats "propose" and "apply" as completely different operations. The board and the agent both talk to the engine, but only the board - the human's surface - can approve.
 
-<svg class="fig mc-arch" viewBox="0 0 780 350" role="img" aria-label="MCD architecture: agent and web board reach the engine through a locked API; the engine holds a plugin host and a proposal store and writes to projects">
+<svg class="fig mc-arch" viewBox="0 0 780 350" role="img" aria-label="Bridge architecture: agent and web board reach the engine through a locked API; the engine holds a plugin host and a proposal store and writes to projects">
   <defs>
     <marker id="mc-ah" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path class="ah" d="M0,0 L7,3 L0,6 z"/></marker>
   </defs>
@@ -134,7 +134,7 @@ Sitting on top of the engine is the surface where the human half of the loop act
 
 ## Where it fits
 
-MCD is built for the person who wants agent leverage without ceding control. That might be a solo developer running agents against a homelab, who wants the speed of automation but intends to personally see every change before it lands. It might be a small team that has decided, as a matter of policy, that no agent-authored change reaches their code without a human on the gate - and wants that guarantee enforced by the tool rather than by everyone's good intentions. And it might be anyone for whom the compute and the data simply have to stay on hardware they own, because the project is sensitive or the cloud is not an option; MCD is self-hosted precisely so that nothing about running agents forces you off your own machine.
+Bridge is built for the person who wants agent leverage without ceding control. That might be a solo developer running agents against a homelab, who wants the speed of automation but intends to personally see every change before it lands. It might be a small team that has decided, as a matter of policy, that no agent-authored change reaches their code without a human on the gate - and wants that guarantee enforced by the tool rather than by everyone's good intentions. And it might be anyone for whom the compute and the data simply have to stay on hardware they own, because the project is sensitive or the cloud is not an option; Bridge is self-hosted precisely so that nothing about running agents forces you off your own machine.
 
 What ties those cases together is a refusal to accept the usual trade. The premise of the whole project is that you should not have to choose between an agent that is useful and an agent you can trust - that with the line drawn in the right place, you can have the reach of automation and the accountability of review at the same time.
 
