@@ -1,12 +1,11 @@
-import Link from "next/link";
 import { Squiggle, Socials, ToolLogos } from "./content";
-import { FEATURED, FeaturedCard } from "./code/featured";
+import { HOBBIES, FeaturedCard } from "./code/featured";
 import { getPost } from "./thoughts/posts";
 import { Education } from "./Education";
 import { Reveal, Annotate } from "./anim";
 
 export default function Home() {
-  const highlights = FEATURED.slice(0, 3).flatMap((f) => {
+  const hobbies = HOBBIES.flatMap((f) => {
     const post = getPost(f.slug);
     return post ? [{ ...f, post }] : [];
   });
@@ -37,11 +36,11 @@ export default function Home() {
         <section className="band">
           <div className="band-inner">
             <h2 className="section-title on-band">
-              What I&apos;m up to
+              Hobbies
               <Squiggle />
             </h2>
             <div className="feat-grid">
-              {highlights.map(({ slug, cover, post }) => (
+              {hobbies.map(({ slug, cover, emoji, post }) => (
                 <FeaturedCard
                   key={slug}
                   slug={slug}
@@ -49,12 +48,10 @@ export default function Home() {
                   tag={post.tag}
                   excerpt={post.excerpt}
                   cover={cover}
+                  emoji={emoji}
                 />
               ))}
             </div>
-            <p className="see-all">
-              <Link href="/code">All code →</Link>
-            </p>
           </div>
         </section>
       </Reveal>

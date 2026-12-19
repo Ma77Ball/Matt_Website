@@ -624,6 +624,11 @@ a.feat-card:hover {
   display: block;
 }
 
+.feat-emoji {
+  font-size: 3.4rem;
+  line-height: 1;
+}
+
 .feat-body {
   padding: 18px 20px 22px;
   display: flex;
