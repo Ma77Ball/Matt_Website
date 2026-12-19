@@ -403,33 +403,25 @@ function HikingDiagram() {
 
 function EmbroideryDiagram() {
   return (
-    <svg {...svgProps("An embroidery hoop with a stitched flower and needle")}>
-      <g fill="none" stroke={W} strokeWidth="3">
-        <circle cx="196" cy="108" r="76" />
-        <circle cx="196" cy="108" r="64" />
+    <svg {...svgProps("An embroidery machine stitching a design in a hoop")}>
+      <rect x="52" y="152" width="296" height="22" rx="7" fill="rgba(255,255,255,0.08)" stroke={W} strokeWidth="3" />
+      <path d="M124 118 L124 66 Q124 52 138 52 L300 52 Q316 52 316 68 L316 152 L288 152 L288 94 Q288 84 278 84 L164 84 Q152 84 150 96 L146 112 Q144 118 138 118 Z" fill="rgba(255,255,255,0.09)" stroke={W} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M125 100 L150 100" stroke="rgba(255,255,255,0.5)" strokeWidth="2" />
+      <ellipse cx="168" cy="150" rx="60" ry="15" fill="rgba(255,255,255,0.1)" stroke={W} strokeWidth="2.8" />
+      <ellipse cx="168" cy="150" rx="48" ry="10" fill="none" stroke="rgba(255,255,255,0.55)" strokeWidth="1.6" />
+      <path d="M150 150 q8 -6 18 0 t18 0" fill="none" stroke="rgba(255,255,255,0.7)" strokeWidth="1.6" strokeDasharray="2 3" />
+      <g stroke={W} strokeWidth="3.2" strokeLinecap="round">
+        <path d="M137 118 L137 142" />
+        <path d="M130 143 L144 143" />
       </g>
-      <g fill={FILL} stroke={W} strokeWidth="2.4" strokeLinejoin="round">
-        <path d="M186 24 h20 v12 h-20z" />
-        <circle cx="196" cy="24" r="4" />
+      <circle cx="328" cy="106" r="15" fill="rgba(255,255,255,0.1)" stroke={W} strokeWidth="3" />
+      <circle cx="328" cy="106" r="4" fill={W} />
+      <path d="M214 52 L214 24" stroke={W} strokeWidth="2.4" />
+      <rect x="200" y="24" width="28" height="22" rx="3" fill={FILL} stroke={W} strokeWidth="2.4" />
+      <g stroke="rgba(255,255,255,0.6)" strokeWidth="1.4">
+        <path d="M207 26 L207 44 M214 26 L214 44 M221 26 L221 44" />
       </g>
-      <g fill="none" stroke={W} strokeWidth="2.4" strokeDasharray="3 5" strokeLinecap="round">
-        <path d="M196 150 L196 112" />
-        <path d="M196 150 q-20 -6 -26 -24" />
-        <path d="M196 150 q20 -6 26 -24" />
-        <g transform="translate(196 92)">
-          <ellipse cx="0" cy="-20" rx="9" ry="14" />
-          <ellipse cx="19" cy="-6" rx="14" ry="9" />
-          <ellipse cx="12" cy="17" rx="9" ry="14" transform="rotate(35 12 17)" />
-          <ellipse cx="-12" cy="17" rx="9" ry="14" transform="rotate(-35 -12 17)" />
-          <ellipse cx="-19" cy="-6" rx="14" ry="9" />
-        </g>
-      </g>
-      <circle cx="196" cy="92" r="7" fill="rgba(255,255,255,0.3)" stroke={W} strokeWidth="2" />
-      <g fill="none" stroke={W} strokeWidth="2.4" strokeLinecap="round">
-        <path d="M322 44 L268 92" />
-        <path d="M322 44 l-9 -2 1 10" />
-        <path d="M322 44 q-30 6 -42 36" strokeDasharray="3 5" />
-      </g>
+      <path d="M214 46 Q202 66 164 68 Q138 70 137 118" fill="none" stroke={W} strokeWidth="1.6" strokeDasharray="2 4" />
     </svg>
   );
 }
