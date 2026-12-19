@@ -298,23 +298,27 @@ function CompilerDiagram() {
 
 function RockClimbingDiagram() {
   return (
-    <svg {...svgProps("A climber spread across a wall of holds")}>
-      <g fill={FILL} stroke={W} strokeWidth="2.4">
-        <circle cx="150" cy="48" r="8" />
-        <circle cx="258" cy="56" r="8" />
-        <circle cx="140" cy="152" r="8" />
-        <circle cx="268" cy="150" r="8" />
-        <circle cx="96" cy="104" r="7" />
-        <circle cx="318" cy="104" r="7" />
+    <svg {...svgProps("A climber on a rock face reaching for a hold")}>
+      <path d="M248 -6 L234 52 L256 92 L232 128 L254 166 L244 206 L406 206 L406 -6 Z" fill="rgba(255,255,255,0.08)" />
+      <path d="M248 -6 L234 52 L256 92 L232 128 L254 166 L244 206" fill="none" stroke={W} strokeWidth="2.4" strokeLinejoin="round" />
+      <g fill="rgba(255,255,255,0.22)" stroke={W} strokeWidth="2.2" strokeLinejoin="round">
+        <path d="M214 56 q10 -6 16 2 q-8 6 -16 -2z" />
+        <path d="M196 120 q10 -6 16 2 q-8 6 -16 -2z" />
+        <path d="M210 150 q10 -6 16 2 q-8 6 -16 -2z" />
+        <path d="M176 176 q10 -6 16 2 q-8 6 -16 -2z" />
+        <path d="M240 104 q9 -5 14 2 q-7 5 -14 -2z" />
       </g>
-      <g stroke={W} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="204" cy="80" r="12" fill={FILL} />
-        <path d="M204 92 L200 128" />
-        <path d="M202 102 L150 48" />
-        <path d="M206 102 L258 56" />
-        <path d="M200 128 L140 152" />
-        <path d="M200 128 L268 150" />
+      <g fill="none" stroke={W} strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="150" cy="72" r="13" fill="rgba(255,255,255,0.18)" />
+        <path d="M152 85 L156 132" />
+        <path d="M160 92 L186 76 L214 58" />
+        <path d="M150 95 L150 118 L198 124" />
+        <path d="M156 132 L188 138 L212 152" />
+        <path d="M156 132 L144 160 L180 178" />
       </g>
+      <circle cx="214" cy="58" r="4.5" fill={W} />
+      <circle cx="198" cy="124" r="4.5" fill={W} />
+      <circle cx="166" cy="134" r="6" fill="none" stroke={W} strokeWidth="2.4" />
     </svg>
   );
 }
@@ -322,19 +326,23 @@ function RockClimbingDiagram() {
 function KayakingDiagram() {
   return (
     <svg {...svgProps("A paddler in a kayak on the water")}>
-      <g stroke={W} strokeWidth="2.4" fill="none" strokeLinecap="round">
-        <path d="M58 168 q20 -11 40 0 t40 0 t40 0 t40 0 t40 0 t40 0" />
-        <path d="M78 184 q20 -11 40 0 t40 0 t40 0 t40 0 t40 0" />
+      <g fill="none" stroke={W} strokeWidth="2.2" strokeLinecap="round">
+        <path d="M44 170 q18 -10 36 0 t36 0 t36 0 t36 0 t36 0 t36 0 t36 0" />
+        <path d="M70 185 q18 -10 36 0 t36 0 t36 0 t36 0 t36 0 t36 0" />
+        <path d="M300 150 l5 -8 m8 10 l6 -9" strokeWidth="2" />
       </g>
-      <path d="M104 140 Q200 172 296 140 Q200 152 104 140 Z" fill={FILL} stroke={W} strokeWidth="2.8" strokeLinejoin="round" />
-      <g stroke={W} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="200" cy="92" r="12" fill={FILL} />
-        <path d="M200 104 L200 136" />
-        <path d="M150 86 L250 120" />
-        <path d="M150 86 l-11 -3 m11 3 l-7 11" />
-        <path d="M250 120 l11 3 m-11 -3 l7 -11" />
-        <path d="M200 114 L170 94" />
-        <path d="M200 114 L230 112" />
+      <path d="M66 140 Q200 128 334 142 Q330 150 318 150 Q210 170 92 150 Q78 150 66 140 Z" fill={FILL} stroke={W} strokeWidth="2.8" strokeLinejoin="round" />
+      <ellipse cx="206" cy="141" rx="26" ry="8" fill="rgba(0,0,0,0.12)" stroke={W} strokeWidth="2.4" />
+      <g fill="none" stroke={W} strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="206" cy="92" r="13" fill={FILL} />
+        <path d="M206 105 L206 138" />
+        <path d="M196 112 L214 112" />
+        <path d="M150 84 L262 122" />
+        <path d="M206 116 L172 96 M206 116 L238 110" />
+      </g>
+      <g fill={FILL} stroke={W} strokeWidth="2.6" strokeLinejoin="round">
+        <path d="M150 84 Q138 82 132 90 Q142 92 150 84Z" />
+        <path d="M262 122 Q274 124 280 116 Q270 114 262 122Z" />
       </g>
     </svg>
   );
@@ -342,13 +350,19 @@ function KayakingDiagram() {
 
 function HikingDiagram() {
   return (
-    <svg {...svgProps("A trail winding up a mountain to a flag")}>
-      <path d="M62 162 L158 58 L212 120 L252 78 L338 162 Z" fill={FILL} stroke={W} strokeWidth="2.8" strokeLinejoin="round" />
-      <path d="M140 82 L158 58 L176 82 Q158 72 140 82 Z" fill={W} stroke="none" opacity="0.85" />
-      <path d="M108 162 Q150 142 160 122 T212 96 Q242 86 262 70" stroke={W} strokeWidth="2.6" fill="none" strokeDasharray="2 9" strokeLinecap="round" />
-      <g stroke={W} strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M262 70 L262 46" />
-        <path d="M262 46 L282 53 L262 60 Z" fill={FILL} />
+    <svg {...svgProps("A sun over layered mountains with a trail to a flag")}>
+      <circle cx="320" cy="50" r="15" fill="none" stroke={W} strokeWidth="3" />
+      <g stroke={W} strokeWidth="2" strokeLinecap="round">
+        <path d="M320 25 V17 M320 83 V75 M295 50 H287 M353 50 H345 M302 32 L297 27 M338 32 L343 27 M302 68 L297 73 M338 68 L343 73" />
+      </g>
+      <path d="M30 164 L116 78 L170 124 L146 164 Z" fill="rgba(255,255,255,0.10)" stroke={W} strokeWidth="2.6" strokeLinejoin="round" />
+      <path d="M116 164 L222 54 L272 102 L300 76 L372 164 Z" fill="rgba(255,255,255,0.17)" stroke={W} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M206 70 L222 54 L238 70 L230 66 L222 72 L214 66 Z" fill={W} stroke="none" />
+      <path d="M284 88 L300 76 L316 90 L308 86 L300 91 L292 86 Z" fill={W} stroke="none" />
+      <path d="M150 164 Q196 150 176 130 Q156 114 198 104 Q230 96 222 80" fill="none" stroke={W} strokeWidth="2.4" strokeDasharray="2 8" strokeLinecap="round" />
+      <g fill="rgba(255,255,255,0.15)" stroke={W} strokeWidth="2.2" strokeLinejoin="round">
+        <path d="M86 164 L86 150 M74 150 L86 126 L98 150 Z M78 140 L86 122 L94 140 Z" />
+        <path d="M344 164 L344 152 M334 152 L344 132 L354 152 Z" />
       </g>
     </svg>
   );
@@ -356,22 +370,32 @@ function HikingDiagram() {
 
 function EmbroideryDiagram() {
   return (
-    <svg {...svgProps("An embroidery hoop with a stitched flower")}>
-      <g stroke={W} fill="none" strokeWidth="3">
-        <circle cx="198" cy="106" r="74" />
-        <circle cx="198" cy="106" r="63" />
+    <svg {...svgProps("An embroidery hoop with a stitched flower and needle")}>
+      <g fill="none" stroke={W} strokeWidth="3">
+        <circle cx="196" cy="108" r="76" />
+        <circle cx="196" cy="108" r="64" />
       </g>
-      <rect x="188" y="22" width="20" height="14" rx="3" fill={FILL} stroke={W} strokeWidth="2.6" strokeLinejoin="round" />
-      <g stroke={W} strokeWidth="2.6" fill="none" strokeDasharray="3 5" strokeLinecap="round">
-        <circle cx="198" cy="106" r="14" />
-        <circle cx="198" cy="80" r="12" />
-        <circle cx="224" cy="106" r="12" />
-        <circle cx="198" cy="132" r="12" />
-        <circle cx="172" cy="106" r="12" />
+      <g fill={FILL} stroke={W} strokeWidth="2.4" strokeLinejoin="round">
+        <path d="M186 24 h20 v12 h-20z" />
+        <circle cx="196" cy="24" r="4" />
       </g>
-      <g stroke={W} strokeWidth="2.6" fill="none" strokeLinecap="round">
-        <path d="M312 50 L256 96" />
-        <path d="M312 50 q-34 8 -46 38" strokeDasharray="3 5" />
+      <g fill="none" stroke={W} strokeWidth="2.4" strokeDasharray="3 5" strokeLinecap="round">
+        <path d="M196 150 L196 112" />
+        <path d="M196 150 q-20 -6 -26 -24" />
+        <path d="M196 150 q20 -6 26 -24" />
+        <g transform="translate(196 92)">
+          <ellipse cx="0" cy="-20" rx="9" ry="14" />
+          <ellipse cx="19" cy="-6" rx="14" ry="9" />
+          <ellipse cx="12" cy="17" rx="9" ry="14" transform="rotate(35 12 17)" />
+          <ellipse cx="-12" cy="17" rx="9" ry="14" transform="rotate(-35 -12 17)" />
+          <ellipse cx="-19" cy="-6" rx="14" ry="9" />
+        </g>
+      </g>
+      <circle cx="196" cy="92" r="7" fill="rgba(255,255,255,0.3)" stroke={W} strokeWidth="2" />
+      <g fill="none" stroke={W} strokeWidth="2.4" strokeLinecap="round">
+        <path d="M322 44 L268 92" />
+        <path d="M322 44 l-9 -2 1 10" />
+        <path d="M322 44 q-30 6 -42 36" strokeDasharray="3 5" />
       </g>
     </svg>
   );
@@ -379,26 +403,23 @@ function EmbroideryDiagram() {
 
 function SkydivingDiagram() {
   return (
-    <svg {...svgProps("A parachute canopy with a skydiver below")}>
-      <path d="M108 86 Q200 18 292 86 Z" fill={FILL} stroke={W} strokeWidth="2.8" strokeLinejoin="round" />
-      <g stroke={W} strokeWidth="2" fill="none">
-        <path d="M140 72 V86" />
-        <path d="M170 60 V86" />
-        <path d="M200 54 V86" />
-        <path d="M230 60 V86" />
-        <path d="M260 72 V86" />
+    <svg {...svgProps("A skydiver descending under a parachute canopy")}>
+      <path d="M96 84 Q200 6 304 84" fill={FILL} stroke={W} strokeWidth="3" strokeLinejoin="round" />
+      <path d="M96 84 q13 14 26 0 t26 0 t26 0 t26 0 t26 0 t26 0 t26 0" fill="none" stroke={W} strokeWidth="2.6" />
+      <g fill="none" stroke={W} strokeWidth="1.8">
+        <path d="M122 84 L150 20 M174 84 L184 14 M226 84 L216 14 M278 84 L250 20" />
       </g>
-      <g stroke={W} strokeWidth="2" fill="none" strokeLinecap="round">
-        <path d="M116 86 L196 140" />
-        <path d="M160 86 L200 140" />
-        <path d="M240 86 L204 140" />
-        <path d="M284 86 L204 140" />
+      <g fill="none" stroke={W} strokeWidth="2" strokeLinecap="round">
+        <path d="M109 84 L186 136 M148 84 L192 136 M252 84 L208 136 M291 84 L214 136" />
       </g>
-      <g stroke={W} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="200" cy="150" r="10" fill={FILL} />
-        <path d="M200 160 L200 180" />
-        <path d="M200 168 L185 177" />
-        <path d="M200 168 L215 177" />
+      <g fill="none" stroke={W} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M190 134 a10 10 0 0 1 20 0" fill="rgba(255,255,255,0.18)" />
+        <circle cx="200" cy="149" r="10" fill="rgba(255,255,255,0.18)" />
+        <path d="M200 159 L200 179" />
+        <path d="M200 162 L186 150 L188 136" />
+        <path d="M200 162 L214 150 L212 136" />
+        <path d="M200 179 L190 188 L186 198" />
+        <path d="M200 179 L210 188 L214 198" />
       </g>
     </svg>
   );
@@ -406,20 +427,27 @@ function SkydivingDiagram() {
 
 function BikingDiagram() {
   return (
-    <svg {...svgProps("A bicycle")}>
-      <g stroke={W} fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="118" cy="138" r="38" />
-        <circle cx="290" cy="138" r="38" />
-        <path d="M186 138 L160 82" />
-        <path d="M160 82 L232 82" />
-        <path d="M186 138 L232 82" />
-        <path d="M232 82 L290 138" />
-        <path d="M186 138 L118 138" />
-        <path d="M160 82 L118 138" />
-        <path d="M149 80 L173 80" />
-        <path d="M232 82 L238 70 M225 70 L253 70" />
+    <svg {...svgProps("A bicycle with spoked wheels")}>
+      <g fill="none" stroke={W} strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="110" cy="150" r="40" />
+        <circle cx="290" cy="150" r="40" />
+        <g strokeWidth="1.5">
+          <path d="M110 110 V190 M70 150 H150 M82 122 L138 178 M138 122 L82 178" />
+          <path d="M290 110 V190 M250 150 H330 M262 122 L318 178 M318 122 L262 178" />
+        </g>
+        <circle cx="110" cy="150" r="3.5" fill={W} />
+        <circle cx="290" cy="150" r="3.5" fill={W} />
+        <path d="M188 150 L166 82" />
+        <path d="M166 82 L240 84" />
+        <path d="M188 150 L240 84" />
+        <path d="M240 84 L290 150" />
+        <path d="M188 150 L110 150" />
+        <path d="M166 82 L110 150" />
+        <circle cx="188" cy="150" r="10" />
+        <path d="M188 150 L200 168 M194 168 H210" />
+        <path d="M152 78 Q166 72 182 78" />
+        <path d="M240 84 L250 66 M250 66 Q264 64 266 76" />
       </g>
-      <circle cx="186" cy="138" r="5" fill={FILL} stroke={W} strokeWidth="2.4" />
     </svg>
   );
 }
