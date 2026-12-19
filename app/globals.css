@@ -718,7 +718,7 @@ a.feat-card:hover .feat-title .arrow {
 }
 
 .band .logo-tile span {
-  color: var(--muted);
+  color: var(--on-band-sub);
 }
 
 .band .logo-tile img {
