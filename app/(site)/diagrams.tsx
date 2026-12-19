@@ -298,27 +298,30 @@ function CompilerDiagram() {
 
 function RockClimbingDiagram() {
   return (
-    <svg {...svgProps("A climber on a rock face reaching for a hold")}>
-      <path d="M248 -6 L234 52 L256 92 L232 128 L254 166 L244 206 L406 206 L406 -6 Z" fill="rgba(255,255,255,0.08)" />
-      <path d="M248 -6 L234 52 L256 92 L232 128 L254 166 L244 206" fill="none" stroke={W} strokeWidth="2.4" strokeLinejoin="round" />
-      <g fill="rgba(255,255,255,0.22)" stroke={W} strokeWidth="2.2" strokeLinejoin="round">
-        <path d="M214 56 q10 -6 16 2 q-8 6 -16 -2z" />
-        <path d="M196 120 q10 -6 16 2 q-8 6 -16 -2z" />
-        <path d="M210 150 q10 -6 16 2 q-8 6 -16 -2z" />
-        <path d="M176 176 q10 -6 16 2 q-8 6 -16 -2z" />
-        <path d="M240 104 q9 -5 14 2 q-7 5 -14 -2z" />
+    <svg {...svgProps("A climbing wall with holds and a marked route")}>
+      <path d="M92 26 L318 36 L326 182 L82 172 Z" fill="rgba(255,255,255,0.08)" stroke={W} strokeWidth="2.6" strokeLinejoin="round" />
+      <g stroke="rgba(255,255,255,0.3)" strokeWidth="1.4">
+        <path d="M206 31 L210 178 M88 102 L322 109" />
       </g>
-      <g fill="none" stroke={W} strokeWidth="3.6" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="150" cy="72" r="13" fill="rgba(255,255,255,0.18)" />
-        <path d="M152 85 L156 132" />
-        <path d="M160 92 L186 76 L214 58" />
-        <path d="M150 95 L150 118 L198 124" />
-        <path d="M156 132 L188 138 L212 152" />
-        <path d="M156 132 L144 160 L180 178" />
+      <path d="M258 162 Q210 150 200 108 Q188 86 138 66" fill="none" stroke={W} strokeWidth="2.2" strokeDasharray="2 8" strokeLinecap="round" />
+      <g fill="rgba(255,255,255,0.92)" stroke="none">
+        <path d="M118 58 q6 -13 24 -9 q16 6 10 22 q-8 13 -26 7 q-13 -6 -8 -20z" />
+        <path d="M232 52 h36 a6 6 0 0 1 6 6 v5 a6 6 0 0 1 -6 6 h-36 a6 6 0 0 1 -6 -6 v-5 a6 6 0 0 1 6 -6z" />
+        <path d="M94 124 a24 13 0 0 1 48 0z" />
+        <path d="M200 92 q16 4 12 24 q-8 12 -22 4 q-10 -20 10 -28z" />
+        <circle cx="272" cy="120" r="13" />
+        <rect x="157" y="152" width="24" height="11" rx="5" />
+        <rect x="248" y="158" width="21" height="10" rx="5" />
       </g>
-      <circle cx="214" cy="58" r="4.5" fill={W} />
-      <circle cx="198" cy="124" r="4.5" fill={W} />
-      <circle cx="166" cy="134" r="6" fill="none" stroke={W} strokeWidth="2.4" />
+      <g fill="rgba(0,0,0,0.24)" stroke="none">
+        <circle cx="134" cy="64" r="2.6" />
+        <circle cx="250" cy="61" r="2.6" />
+        <circle cx="118" cy="120" r="2.6" />
+        <circle cx="202" cy="108" r="2.6" />
+        <circle cx="272" cy="120" r="5" />
+        <circle cx="169" cy="158" r="2.3" />
+        <circle cx="258" cy="163" r="2.3" />
+      </g>
     </svg>
   );
 }
