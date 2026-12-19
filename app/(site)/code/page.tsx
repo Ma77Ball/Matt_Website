@@ -192,7 +192,7 @@ export default async function CodePage() {
             <p className="prose">
               {live
                 ? "My open-source work over the past year, pulled live from GitHub: mostly reviewing pull requests, mentoring new contributors, and keeping projects healthy."
-                : "A snapshot of my open-source work over the past year: mostly reviewing pull requests, mentoring new contributors, and keeping projects healthy."}
+                : "My open-source work over the past year: developing, reviewing pull requests, mentoring new contributors, and keeping projects healthy."}
             </p>
           </div>
           <div className="contrib-grid">
