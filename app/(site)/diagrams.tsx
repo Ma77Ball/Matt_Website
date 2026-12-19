@@ -298,29 +298,59 @@ function CompilerDiagram() {
 
 function RockClimbingDiagram() {
   return (
-    <svg {...svgProps("A climbing wall with holds and a marked route")}>
+    <svg {...svgProps("A climbing wall covered with holds and a marked route")}>
       <path d="M92 26 L318 36 L326 182 L82 172 Z" fill="rgba(255,255,255,0.08)" stroke={W} strokeWidth="2.6" strokeLinejoin="round" />
       <g stroke="rgba(255,255,255,0.3)" strokeWidth="1.4">
         <path d="M206 31 L210 178 M88 102 L322 109" />
       </g>
-      <path d="M258 162 Q210 150 200 108 Q188 86 138 66" fill="none" stroke={W} strokeWidth="2.2" strokeDasharray="2 8" strokeLinecap="round" />
-      <g fill="rgba(255,255,255,0.92)" stroke="none">
-        <path d="M118 58 q6 -13 24 -9 q16 6 10 22 q-8 13 -26 7 q-13 -6 -8 -20z" />
-        <path d="M232 52 h36 a6 6 0 0 1 6 6 v5 a6 6 0 0 1 -6 6 h-36 a6 6 0 0 1 -6 -6 v-5 a6 6 0 0 1 6 -6z" />
-        <path d="M94 124 a24 13 0 0 1 48 0z" />
-        <path d="M200 92 q16 4 12 24 q-8 12 -22 4 q-10 -20 10 -28z" />
-        <circle cx="272" cy="120" r="13" />
-        <rect x="157" y="152" width="24" height="11" rx="5" />
-        <rect x="248" y="158" width="21" height="10" rx="5" />
+      <path d="M258 164 Q214 150 200 104 Q190 76 150 60" fill="none" stroke={W} strokeWidth="2.2" strokeDasharray="2 8" strokeLinecap="round" />
+      <g transform="translate(132 58)">
+        <path d="M-16 0 q-2 -14 14 -14 q18 0 16 14 q2 14 -16 14 q-12 0 -14 -14z" fill="rgba(255,255,255,0.92)" />
+        <circle r="2.4" fill="rgba(0,0,0,0.24)" />
       </g>
-      <g fill="rgba(0,0,0,0.24)" stroke="none">
-        <circle cx="134" cy="64" r="2.6" />
-        <circle cx="250" cy="61" r="2.6" />
-        <circle cx="118" cy="120" r="2.6" />
-        <circle cx="202" cy="108" r="2.6" />
-        <circle cx="272" cy="120" r="5" />
-        <circle cx="169" cy="158" r="2.3" />
-        <circle cx="258" cy="163" r="2.3" />
+      <g transform="translate(196 44) rotate(4)">
+        <rect x="-17" y="-6" width="34" height="12" rx="6" fill="rgba(255,255,255,0.92)" />
+        <circle r="2.4" fill="rgba(0,0,0,0.24)" />
+      </g>
+      <g transform="translate(252 56) rotate(-8)">
+        <rect x="-16" y="-6" width="32" height="12" rx="6" fill="rgba(255,255,255,0.92)" />
+        <circle r="2.4" fill="rgba(0,0,0,0.24)" />
+      </g>
+      <g transform="translate(298 74)">
+        <path d="M-15 0 q-2 -13 13 -13 q17 0 15 13 q2 13 -15 13 q-11 0 -13 -13z" fill="rgba(255,255,255,0.92)" />
+        <circle r="2.4" fill="rgba(0,0,0,0.24)" />
+      </g>
+      <g transform="translate(200 104)">
+        <path d="M0 -15 q15 3 11 22 q-9 11 -21 1 q-7 -20 10 -23z" fill="rgba(255,255,255,0.92)" />
+        <circle r="2.4" fill="rgba(0,0,0,0.24)" />
+      </g>
+      <g transform="translate(116 120)">
+        <path d="M-22 6 a22 12 0 0 1 44 0z" fill="rgba(255,255,255,0.92)" />
+        <circle cy="-1" r="2.4" fill="rgba(0,0,0,0.24)" />
+      </g>
+      <g transform="translate(158 98) rotate(-12)">
+        <rect x="-15" y="-5" width="30" height="11" rx="5" fill="rgba(255,255,255,0.92)" />
+        <circle r="2.2" fill="rgba(0,0,0,0.24)" />
+      </g>
+      <g transform="translate(276 118)">
+        <circle r="13" fill="rgba(255,255,255,0.92)" />
+        <circle r="5" fill="rgba(0,0,0,0.24)" />
+      </g>
+      <g transform="translate(298 156)">
+        <path d="M-20 5 a20 11 0 0 1 40 0z" fill="rgba(255,255,255,0.92)" />
+        <circle cy="-1" r="2.4" fill="rgba(0,0,0,0.24)" />
+      </g>
+      <g transform="translate(170 158) rotate(6)">
+        <rect x="-12" y="-5" width="24" height="11" rx="5" fill="rgba(255,255,255,0.92)" />
+        <circle r="2.2" fill="rgba(0,0,0,0.24)" />
+      </g>
+      <g transform="translate(252 162) rotate(-6)">
+        <rect x="-11" y="-5" width="22" height="10" rx="5" fill="rgba(255,255,255,0.92)" />
+        <circle r="2.2" fill="rgba(0,0,0,0.24)" />
+      </g>
+      <g transform="translate(120 162) rotate(-4)">
+        <rect x="-11" y="-5" width="22" height="10" rx="5" fill="rgba(255,255,255,0.92)" />
+        <circle r="2.2" fill="rgba(0,0,0,0.24)" />
       </g>
     </svg>
   );
