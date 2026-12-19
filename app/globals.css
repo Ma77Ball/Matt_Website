@@ -286,7 +286,7 @@ em {
   margin-top: 1.5rem;
   font-size: 1.25rem;
   line-height: 1.75rem;
-  max-width: 60ch;
+  max-width: 100%;
 }
 
 .prose a {
@@ -1151,25 +1151,16 @@ a.feat-card:hover .feat-title .arrow {
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.4);
 }
 
-.repo-name {
-  font-family: var(--font-mono);
-  font-size: 1.7rem;
-  font-weight: 700;
-  text-align: center;
-  color: var(--text);
-  margin-bottom: 18px;
-}
-
 .repo-logo {
-  max-width: 200px;
-  max-height: 108px;
+  max-width: 280px;
+  max-height: 150px;
   width: auto;
   height: auto;
   object-fit: contain;
   display: block;
-  margin: 0 auto 22px;
+  margin: 10px auto 24px;
   background: #fff;
-  padding: 14px 20px;
+  padding: 18px 26px;
   border-radius: 14px;
 }
 

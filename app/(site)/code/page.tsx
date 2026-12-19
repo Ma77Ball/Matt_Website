@@ -157,7 +157,6 @@ export default async function CodePage() {
           <div className="featured-grid">
             {repos.map((r) => (
               <a key={r.name} className="repo-card" href={r.url} target="_blank" rel="noreferrer">
-                <h3 className="repo-name">{r.name}</h3>
                 <img className="repo-logo" src={`/logos/${r.logo}`} alt={r.name} />
                 <p className="repo-desc">{r.desc}</p>
                 <div className="repo-topics">
