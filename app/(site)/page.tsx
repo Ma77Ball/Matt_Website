@@ -28,10 +28,7 @@ export default function Home() {
             I build database and data systems, and I care most about who
             actually gets to use them. A lot of my work is about lowering the
             barrier, wrapping powerful, low-level data tooling in low- and
-            no-code interfaces so it reaches people who aren&apos;t engineers. AI
-            is a big part of how I get there, but the system and the person using
-            it always come first.
-          </p>
+            no-code interfaces so it reaches people who aren&apos;t engineers.           </p>
           <Socials />
         </div>
         <img className="hero-photo" src="/profileImage.webp" alt="Matthew Ball" width={320} height={320} />
