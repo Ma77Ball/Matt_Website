@@ -28,7 +28,7 @@ export const EDUCATION: School[] = [
     school: "University of California, Irvine",
     logo: "school-uci",
     degree: "Ph.D. & M.Sc. in Computer Science",
-    detail: "GPA 3.9 · Advised by Prof. Chen Li. Research in AI & data systems.",
+    detail: "GPA 3.93 · Advised by Prof. Chen Li. Research in AI & data systems.",
     accent: "#0064A4",
   },
   {
