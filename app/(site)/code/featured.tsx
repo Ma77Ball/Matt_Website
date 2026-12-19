@@ -5,7 +5,7 @@
 import Link from "next/link";
 import { DIAGRAMS } from "../diagrams";
 
-export type Featured = { slug: string; cover: number; emoji?: string };
+export type Featured = { slug: string; cover: number };
 
 // Order here is the display order on /code; the homepage shows the first three.
 export const FEATURED: Featured[] = [
@@ -18,14 +18,14 @@ export const FEATURED: Featured[] = [
 ];
 
 // Hobbies shown on the homepage; each links to its own Thoughts write-up
-// and shows an emoji on the gradient cover instead of a diagram.
+// and has its own line drawing in ../diagrams, just like the projects.
 export const HOBBIES: Featured[] = [
-  { slug: "rock-climbing", cover: 0, emoji: "🧗" },
-  { slug: "kayaking", cover: 1, emoji: "🛶" },
-  { slug: "hiking", cover: 2, emoji: "🥾" },
-  { slug: "embroidery", cover: 0, emoji: "🧵" },
-  { slug: "skydiving", cover: 1, emoji: "🪂" },
-  { slug: "biking", cover: 2, emoji: "🚴" },
+  { slug: "rock-climbing", cover: 0 },
+  { slug: "kayaking", cover: 1 },
+  { slug: "hiking", cover: 2 },
+  { slug: "embroidery", cover: 0 },
+  { slug: "skydiving", cover: 1 },
+  { slug: "biking", cover: 2 },
 ];
 
 export function FeaturedCard({
@@ -34,21 +34,17 @@ export function FeaturedCard({
   tag,
   excerpt,
   cover,
-  emoji,
 }: {
   slug: string;
   title: string;
   tag: string;
   excerpt: string;
   cover: number;
-  emoji?: string;
 }) {
   const Svg = DIAGRAMS[slug];
   return (
     <Link className="feat-card" href={`/thoughts/${slug}`}>
-      <div className={`feat-cover cover-${cover}`}>
-        {Svg ? <Svg /> : emoji ? <span className="feat-emoji">{emoji}</span> : null}
-      </div>
+      <div className={`feat-cover cover-${cover}`}>{Svg && <Svg />}</div>
       <div className="feat-body">
         {tag && <span className="feat-tag">{tag}</span>}
         <h3 className="feat-title">

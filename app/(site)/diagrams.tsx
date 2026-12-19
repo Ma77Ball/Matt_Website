@@ -294,6 +294,136 @@ function CompilerDiagram() {
   );
 }
 
+/* --------------------------------- hobbies -------------------------------- */
+
+function RockClimbingDiagram() {
+  return (
+    <svg {...svgProps("A climber spread across a wall of holds")}>
+      <g fill={FILL} stroke={W} strokeWidth="2.4">
+        <circle cx="150" cy="48" r="8" />
+        <circle cx="258" cy="56" r="8" />
+        <circle cx="140" cy="152" r="8" />
+        <circle cx="268" cy="150" r="8" />
+        <circle cx="96" cy="104" r="7" />
+        <circle cx="318" cy="104" r="7" />
+      </g>
+      <g stroke={W} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="204" cy="80" r="12" fill={FILL} />
+        <path d="M204 92 L200 128" />
+        <path d="M202 102 L150 48" />
+        <path d="M206 102 L258 56" />
+        <path d="M200 128 L140 152" />
+        <path d="M200 128 L268 150" />
+      </g>
+    </svg>
+  );
+}
+
+function KayakingDiagram() {
+  return (
+    <svg {...svgProps("A paddler in a kayak on the water")}>
+      <g stroke={W} strokeWidth="2.4" fill="none" strokeLinecap="round">
+        <path d="M58 168 q20 -11 40 0 t40 0 t40 0 t40 0 t40 0 t40 0" />
+        <path d="M78 184 q20 -11 40 0 t40 0 t40 0 t40 0 t40 0" />
+      </g>
+      <path d="M104 140 Q200 172 296 140 Q200 152 104 140 Z" fill={FILL} stroke={W} strokeWidth="2.8" strokeLinejoin="round" />
+      <g stroke={W} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="200" cy="92" r="12" fill={FILL} />
+        <path d="M200 104 L200 136" />
+        <path d="M150 86 L250 120" />
+        <path d="M150 86 l-11 -3 m11 3 l-7 11" />
+        <path d="M250 120 l11 3 m-11 -3 l7 -11" />
+        <path d="M200 114 L170 94" />
+        <path d="M200 114 L230 112" />
+      </g>
+    </svg>
+  );
+}
+
+function HikingDiagram() {
+  return (
+    <svg {...svgProps("A trail winding up a mountain to a flag")}>
+      <path d="M62 162 L158 58 L212 120 L252 78 L338 162 Z" fill={FILL} stroke={W} strokeWidth="2.8" strokeLinejoin="round" />
+      <path d="M140 82 L158 58 L176 82 Q158 72 140 82 Z" fill={W} stroke="none" opacity="0.85" />
+      <path d="M108 162 Q150 142 160 122 T212 96 Q242 86 262 70" stroke={W} strokeWidth="2.6" fill="none" strokeDasharray="2 9" strokeLinecap="round" />
+      <g stroke={W} strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M262 70 L262 46" />
+        <path d="M262 46 L282 53 L262 60 Z" fill={FILL} />
+      </g>
+    </svg>
+  );
+}
+
+function EmbroideryDiagram() {
+  return (
+    <svg {...svgProps("An embroidery hoop with a stitched flower")}>
+      <g stroke={W} fill="none" strokeWidth="3">
+        <circle cx="198" cy="106" r="74" />
+        <circle cx="198" cy="106" r="63" />
+      </g>
+      <rect x="188" y="22" width="20" height="14" rx="3" fill={FILL} stroke={W} strokeWidth="2.6" strokeLinejoin="round" />
+      <g stroke={W} strokeWidth="2.6" fill="none" strokeDasharray="3 5" strokeLinecap="round">
+        <circle cx="198" cy="106" r="14" />
+        <circle cx="198" cy="80" r="12" />
+        <circle cx="224" cy="106" r="12" />
+        <circle cx="198" cy="132" r="12" />
+        <circle cx="172" cy="106" r="12" />
+      </g>
+      <g stroke={W} strokeWidth="2.6" fill="none" strokeLinecap="round">
+        <path d="M312 50 L256 96" />
+        <path d="M312 50 q-34 8 -46 38" strokeDasharray="3 5" />
+      </g>
+    </svg>
+  );
+}
+
+function SkydivingDiagram() {
+  return (
+    <svg {...svgProps("A parachute canopy with a skydiver below")}>
+      <path d="M108 86 Q200 18 292 86 Z" fill={FILL} stroke={W} strokeWidth="2.8" strokeLinejoin="round" />
+      <g stroke={W} strokeWidth="2" fill="none">
+        <path d="M140 72 V86" />
+        <path d="M170 60 V86" />
+        <path d="M200 54 V86" />
+        <path d="M230 60 V86" />
+        <path d="M260 72 V86" />
+      </g>
+      <g stroke={W} strokeWidth="2" fill="none" strokeLinecap="round">
+        <path d="M116 86 L196 140" />
+        <path d="M160 86 L200 140" />
+        <path d="M240 86 L204 140" />
+        <path d="M284 86 L204 140" />
+      </g>
+      <g stroke={W} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="200" cy="150" r="10" fill={FILL} />
+        <path d="M200 160 L200 180" />
+        <path d="M200 168 L185 177" />
+        <path d="M200 168 L215 177" />
+      </g>
+    </svg>
+  );
+}
+
+function BikingDiagram() {
+  return (
+    <svg {...svgProps("A bicycle")}>
+      <g stroke={W} fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+        <circle cx="118" cy="138" r="38" />
+        <circle cx="290" cy="138" r="38" />
+        <path d="M186 138 L160 82" />
+        <path d="M160 82 L232 82" />
+        <path d="M186 138 L232 82" />
+        <path d="M232 82 L290 138" />
+        <path d="M186 138 L118 138" />
+        <path d="M160 82 L118 138" />
+        <path d="M149 80 L173 80" />
+        <path d="M232 82 L238 70 M225 70 L253 70" />
+      </g>
+      <circle cx="186" cy="138" r="5" fill={FILL} stroke={W} strokeWidth="2.4" />
+    </svg>
+  );
+}
+
 /* --------------------------------- registry -------------------------------- */
 
 export const DIAGRAMS: Record<string, React.FC> = {
@@ -310,6 +440,12 @@ export const DIAGRAMS: Record<string, React.FC> = {
   "content-safety-moderation": ModerationDiagram,
   "ai-game-theory": GameTheoryDiagram,
   "compiler-from-scratch": CompilerDiagram,
+  "rock-climbing": RockClimbingDiagram,
+  kayaking: KayakingDiagram,
+  hiking: HikingDiagram,
+  embroidery: EmbroideryDiagram,
+  skydiving: SkydivingDiagram,
+  biking: BikingDiagram,
 };
 
 /** Renders the project's diagram, or nothing if the slug has none. */

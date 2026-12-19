@@ -40,7 +40,7 @@ export default function Home() {
               <Squiggle />
             </h2>
             <div className="feat-grid">
-              {hobbies.map(({ slug, cover, emoji, post }) => (
+              {hobbies.map(({ slug, cover, post }) => (
                 <FeaturedCard
                   key={slug}
                   slug={slug}
@@ -48,7 +48,6 @@ export default function Home() {
                   tag={post.tag}
                   excerpt={post.excerpt}
                   cover={cover}
-                  emoji={emoji}
                 />
               ))}
             </div>
